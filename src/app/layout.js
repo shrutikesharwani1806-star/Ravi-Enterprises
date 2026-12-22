@@ -1,0 +1,108 @@
+import "./globals.css";
+import { StoreProvider } from "@/context/StoreContext";
+import ClientAppShell from "@/components/ClientAppShell";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://www.ravienterprisesre.com");
+
+const siteUrl = rawSiteUrl.replace(/\/+$/, "");
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+export const metadata = {
+  metadataBase: new URL(siteUrl),
+  title:
+    "Ravi Enterprises (New Kaanch Ghar) | Best Quality Glass Work, Plywood & Interiors in Burhar, Shahdol & Anuppur",
+  description:
+    "Trusted since 1990 at New Kaanch Ghar, Near NDC College, Hardi Road, Burhar. Known for the best quality & work across Burhar, Shahdol, Anuppur, Dhanpuri, Amlai and nearby areas — architectural glass, Century & Greenply plywood, laminates, louvers, Sleek & Hettich modular kitchens, handles & locks.",
+  keywords: [
+    "Ravi Enterprises Burhar",
+    "New Kaanch Ghar Burhar",
+    "Best glass work in Burhar",
+    "Glass work Shahdol",
+    "Glass and plywood Anuppur",
+    "Best quality plywood Shahdol Anuppur",
+    "Toughened glass Burhar Shahdol Anuppur",
+    "Century Plywood Burhar",
+    "Greenply Plywood Shahdol",
+    "Fine Touch Laminate",
+    "Virgo Laminate",
+    "Charcoal Louvers PVC panels",
+    "Sleek Modular Kitchen Anuppur",
+    "Hettich Kitchen Shahdol Burhar",
+    "SS Glass Railing",
+    "Godrej Pearl Mortise Lock",
+    "Elica Kutchina Chimney",
+    "WPC Flush Doors Burhar",
+    "Dhanpuri Amlai Kotma interior hardware",
+  ],
+  alternates: {
+    canonical: siteUrl,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/generated/ravi-logo.jpg", type: "image/jpeg" },
+    ],
+    shortcut: "/logo.svg",
+    apple: "/generated/ravi-logo.jpg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    title:
+      "Ravi Enterprises (New Kaanch Ghar) | Best Quality Glass Work & Interiors — Burhar, Shahdol & Anuppur",
+    description:
+      "Serving Burhar, Shahdol, Anuppur, Dhanpuri, Amlai & nearby areas since 1990 — best quality glass work, plywood, laminates, modular kitchens, charcoal louvers, handles, locks, railings & doors.",
+    url: siteUrl,
+    siteName: "Ravi Enterprises",
+    images: [
+      {
+        url: "/generated/ravi-logo.jpg",
+        width: 512,
+        height: 512,
+        alt: "Ravi Enterprises Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ravi Enterprises (New Kaanch Ghar) | Burhar, Shahdol & Anuppur",
+    description:
+      "Best quality glass work & interiors across Burhar, Shahdol, Anuppur and nearby areas since 1990 — plywood, laminates, modular kitchens & hardware.",
+    images: ["/generated/ravi-logo.jpg"],
+  },
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preload" as="image" href="/opt/shop-outside.webp" />
+        <link rel="preload" as="image" href="/logo.svg" />
+        <LocalBusinessSchema />
+      </head>
+      <body
+        suppressHydrationWarning
+        className="flex min-h-screen flex-col bg-ocean-900 text-ink-dark antialiased"
+      >
+        <StoreProvider>
+          <ClientAppShell>{children}</ClientAppShell>
+        </StoreProvider>
+      </body>
+    </html>
+  );
+}

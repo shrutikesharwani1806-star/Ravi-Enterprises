@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3B46" />
+      <stop offset="52%" stop-color="#102229" />
+      <stop offset="100%" stop-color="#081318" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="20" y1="20" x2="236" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FBFC" />
+      <stop offset="35%" stop-color="#A6C8D4" />
+      <stop offset="70%" stop-color="#608896" />
+      <stop offset="100%" stop-color="#E7F3F7" />
+    </linearGradient>
+    <linearGradient id="goldSilk" x1="60" y1="54" x2="196" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="48%" stop-color="#DCECF1" />
+      <stop offset="100%" stop-color="#9AC0CD" />
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="20" y1="10" x2="160" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Precision Glass Crest -->
+  <circle cx="128" cy="128" r="120" fill="url(#bgGrad)" stroke="url(#rimGrad)" stroke-width="3.5" />
+  <circle cx="128" cy="128" r="108" stroke="url(#rimGrad)" stroke-opacity="0.35" stroke-width="1.2" />
+
+  <!-- Subtle Faceted Glass Light Reflection -->
+  <path d="M24 98 C46 42, 102 18, 174 28 C126 64, 72 110, 34 156 C22 136, 20 116, 24 98 Z" fill="url(#glassSheen)" />
+
+  <!-- Architectural Octagon Glass Frame -->
+  <polygon
+    points="128,28 198,57 228,128 198,199 128,228 58,199 28,128 58,57"
+    stroke="url(#rimGrad)"
+    stroke-opacity="0.28"
+    stroke-width="1.25"
+    fill="none"
+  />
+
+  <!-- Top Bevelled Diamond Glass Prism -->
+  <polygon points="128,38 138,50 128,62 118,50" fill="url(#goldSilk)" opacity="0.95" />
+  <line x1="92" y1="50" x2="112" y2="50" stroke="#A8C9D3" stroke-opacity="0.55" stroke-width="1.2" />
+  <line x1="144" y1="50" x2="164" y2="50" stroke="#A8C9D3" stroke-opacity="0.55" stroke-width="1.2" />
+
+  <!-- Bespoke Architectural Monogram: R & E -->
+  <g fill="url(#goldSilk)">
+    <!-- R Stem & Bowl -->
+    <path d="M64 82 H102 C117 82 126 90 126 102 C126 112 119 119 107 121 L128 158 H114 L95 123 H78 V158 H64 V82 Z M78 93 V113 H100 C108 113 113 109 113 103 C113 97 108 93 100 93 H78 Z" />
+    <!-- Vertical Glass Divider Hairline -->
+    <rect x="135" y="84" width="1.8" height="72" rx="0.9" fill="#9AC0CD" opacity="0.6" />
+    <!-- E Clean Architectural Serif-Sans -->
+    <path d="M148 82 H194 V93 H161 V114 H189 V125 H161 V147 H195 V158 H148 V82 Z" />
+  </g>
+
+  <!-- Refined Heritage Baseline -->
+  <line x1="80" y1="176" x2="176" y2="176" stroke="#A8C9D3" stroke-opacity="0.45" stroke-width="1.2" />
+  <text
+    x="128"
+    y="198"
+    text-anchor="middle"
+    fill="#D6E8EE"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="14"
+    letter-spacing="4.5"
+    font-weight="600"
+  >EST. 1990</text>
+</svg>
