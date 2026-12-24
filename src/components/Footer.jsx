@@ -39,9 +39,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="glass-ocean-band relative overflow-hidden border-t border-white/15 text-ice-100">
+    <footer className="glass-ocean-band section-shell relative border-t border-white/15 text-ice-100">
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
-      <div className="royal-container relative py-[6vh] lg:py-[8vh]">
+      <div className="royal-container relative py-[5.5vh] lg:py-[7.5vh]">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-[2.2vw]">
           {/* Brand & Showroom Contact Details */}
           <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
@@ -49,7 +49,7 @@ export default function Footer() {
               <img
                 src={STORE_INFO.logo}
                 alt="Ravi Enterprises Crest Logo"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="h-12 w-12 shrink-0 rounded-full object-contain shadow-glass"
               />

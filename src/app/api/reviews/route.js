@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { tryConnectDatabase } from "@/lib/mongodb";
-import { ensureStoreConfig } from "@/lib/storeServer";
 import Review from "@/models/Review";
+import StoreConfig from "@/models/StoreConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -30,10 +30,10 @@ export async function GET(request) {
 
     const [dbReviews, config] = await Promise.all([
       Review.find({}).sort({ createdAt: -1 }).lean(),
-      ensureStoreConfig(),
+      StoreConfig.findOne({ key: "main" }).select("deletedReviewIds").lean(),
     ]);
 
-    const deletedIds = new Set(config.deletedReviewIds || []);
+    const deletedIds = new Set(config?.deletedReviewIds || []);
     const customList = dbReviews
       .filter((r) => !deletedIds.has(r.reviewId))
       .map((r) => ({

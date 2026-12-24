@@ -284,24 +284,16 @@ export function StoreProvider({ children }) {
     return mutationQueueRef.current;
   };
 
-  const syncLiveData = async (notify = false) => {
-    try {
-      const bust = Date.now();
-      const retryParam = notify ? "&retry=1" : "";
-      const [meRes, revRes, storeRes] = await Promise.all([
-        fetch(`/api/auth/me?_ts=${bust}${retryParam}`, {
-          credentials: "same-origin",
-          cache: "no-store",
-        }),
-        fetch(`/api/reviews?_ts=${bust}${retryParam}`, { cache: "no-store" }),
-        fetch(`/api/store?_ts=${bust}${retryParam}`, { cache: "no-store" }),
-      ]);
-      const [meData, revData, storeData] = await Promise.all([
-        meRes.json().catch(() => ({})),
-        revRes.json().catch(() => ({})),
-        storeRes.json().catch(() => ({})),
-      ]);
+  const autoRetryCountRef = useRef(0);
+  const autoRetryTimerRef = useRef(null);
 
+  const fetchAuthState = async (bust, retryParam, notify) => {
+    try {
+      const meRes = await fetch(`/api/auth/me?_ts=${bust}${retryParam}`, {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const meData = await meRes.json().catch(() => ({}));
       if (meRes.ok && meData.ok) {
         const isLiveDb = Boolean(meData.dbConnected);
         setDbConnected(isLiveDb);
@@ -317,16 +309,31 @@ export function StoreProvider({ children }) {
               : "Atlas still unreachable — whitelist your IP (or 0.0.0.0/0) in MongoDB Atlas Network Access."
           );
         }
-      } else {
-        setDbConnected(false);
-        setDbError(meData.error || "MongoDB Atlas not reachable yet.");
-        setCurrentUser(null);
-        if (notify) {
-          showToast("MongoDB Atlas not reachable yet.");
-        }
+        return isLiveDb;
       }
+      setDbConnected(false);
+      setDbError(meData.error || "MongoDB Atlas not reachable yet.");
+      setCurrentUser(null);
+      if (notify) showToast("MongoDB Atlas not reachable yet.");
+      return false;
+    } catch (err) {
+      setDbConnected(false);
+      setDbError(err?.message || "MongoDB connection failed.");
+      if (notify) showToast("MongoDB connection check failed.");
+      return false;
+    }
+  };
 
-      if (revRes.ok && revData.ok && revData.dbConnected && Array.isArray(revData.reviews)) {
+  const fetchReviewsState = async (bust, retryParam) => {
+    try {
+      const revRes = await fetch(`/api/reviews?_ts=${bust}${retryParam}`, {
+        cache: "no-store",
+      });
+      const revData = await revRes.json().catch(() => ({}));
+      const reviewsOk = Boolean(
+        revRes.ok && revData.ok && revData.dbConnected && Array.isArray(revData.reviews)
+      );
+      if (reviewsOk) {
         setServerReviews(revData.reviews);
         setReviewsDbConnected(true);
         setReviewsError("");
@@ -337,22 +344,54 @@ export function StoreProvider({ children }) {
         );
       }
       setReviewsLoaded(true);
+      return reviewsOk;
+    } catch (err) {
+      setReviewsDbConnected(false);
+      setReviewsError(err?.message || "Could not fetch reviews from MongoDB Atlas.");
+      setReviewsLoaded(true);
+      return false;
+    }
+  };
 
-      if (storeRes.ok && storeData.ok && storeData.dbConnected && storeData.state) {
+  const fetchStoreState = async (bust, retryParam) => {
+    try {
+      const storeRes = await fetch(`/api/store?_ts=${bust}${retryParam}`, {
+        cache: "no-store",
+      });
+      const storeData = await storeRes.json().catch(() => ({}));
+      const storeOk = Boolean(
+        storeRes.ok && storeData.ok && storeData.dbConnected && storeData.state
+      );
+      if (storeOk) {
         applyServerStoreState(storeData.state);
       } else {
         setStoreLoaded(true);
       }
-    } catch (err) {
-      setDbConnected(false);
-      setDbError(err?.message || "MongoDB connection failed.");
-      setReviewsDbConnected(false);
-      setReviewsError(err?.message || "Could not fetch reviews from MongoDB Atlas.");
-      setReviewsLoaded(true);
+      return storeOk;
+    } catch {
       setStoreLoaded(true);
-      if (notify) {
-        showToast("MongoDB connection check failed.");
-      }
+      return false;
+    }
+  };
+
+  const syncLiveData = async (notify = false, isAutoRetry = false) => {
+    const bust = Date.now();
+    const retryParam = notify || isAutoRetry ? "&retry=1" : "";
+
+    const [, reviewsOk, storeOk] = await Promise.all([
+      fetchAuthState(bust, retryParam, notify),
+      fetchReviewsState(bust, retryParam),
+      fetchStoreState(bust, retryParam),
+    ]);
+
+    if ((!reviewsOk || !storeOk) && autoRetryCountRef.current < 2) {
+      autoRetryCountRef.current += 1;
+      if (autoRetryTimerRef.current) clearTimeout(autoRetryTimerRef.current);
+      autoRetryTimerRef.current = setTimeout(() => {
+        syncLiveData(false, true);
+      }, 3000);
+    } else if (reviewsOk && storeOk) {
+      autoRetryCountRef.current = 0;
     }
   };
 
@@ -363,13 +402,12 @@ export function StoreProvider({ children }) {
       // ignore
     }
     setHydrated(true);
-
-    const syncTimer = setTimeout(() => {
-      syncLiveData(false);
-    }, 10);
+    syncLiveData(false);
 
     return () => {
-      clearTimeout(syncTimer);
+      if (autoRetryTimerRef.current) {
+        clearTimeout(autoRetryTimerRef.current);
+      }
     };
   }, []);
 
@@ -1193,7 +1231,6 @@ export function StoreProvider({ children }) {
   const resolveSlotSrc = (slotId, fallbackSrc) => {
     if (deletedSlots[slotId]) return "";
     if (uploads[slotId]?.dataUrl) return uploads[slotId].dataUrl;
-    if (!storeLoaded && !CONSTANT_SLOT_IDS.includes(slotId)) return "";
     return fallbackSrc;
   };
 

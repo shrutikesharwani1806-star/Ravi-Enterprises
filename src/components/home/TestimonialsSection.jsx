@@ -17,7 +17,7 @@ function ReviewCard({ item, isAdmin, onDelete, isFlowMode = false }) {
     <div
       className={
         isFlowMode
-          ? "w-[82vw] max-w-[360px] shrink-0 pr-5 sm:w-[340px] lg:w-[370px]"
+          ? "w-[82vw] max-w-[360px] shrink-0 pr-4 sm:w-[44vw] sm:max-w-[360px] lg:w-[27vw] lg:max-w-[380px]"
           : "h-full"
       }
     >
@@ -143,7 +143,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="customer-reviews"
-      className="glass-mist-band royal-section-py relative overflow-hidden text-ocean-950"
+      className="glass-mist-band section-band-compact royal-section-py relative text-ocean-950"
     >
       <div className="glass-dot-matrix-dark pointer-events-none absolute inset-0 opacity-20" />
       <div className="royal-container relative">

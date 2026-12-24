@@ -1,8 +1,6 @@
 import { Suspense } from "react";
 import ShopClient from "@/components/shop/ShopClient";
 
-export const dynamic = "force-dynamic";
-
 export const metadata = {
   title: "Products & Services Catalog | Ravi Enterprises (New Kaanch Ghar)",
   description:

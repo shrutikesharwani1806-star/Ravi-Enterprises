@@ -26,7 +26,7 @@ export default function CustomerServicesSection() {
   return (
     <section
       id="customer-services"
-      className="glass-ocean-band royal-section-py relative overflow-hidden text-ice-50"
+      className="glass-ocean-band section-band royal-section-py relative text-ice-50"
     >
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
       <div id="best-services" className="royal-container relative">
@@ -130,7 +130,7 @@ export default function CustomerServicesSection() {
                   aspect="4/3"
                   imgPosition="object-center"
                   badgeText="Showroom Hardware Gallery"
-                  className="h-[34vh] min-h-[220px] max-h-[360px] w-full rounded-xl"
+                  className="aspect-[4/5] max-h-[440px] w-full rounded-xl sm:aspect-[4/4]"
                 />
               </div>
               <div className="glass-surface-dark overflow-hidden rounded-2xl p-2">
@@ -142,7 +142,7 @@ export default function CustomerServicesSection() {
                   aspect="4/3"
                   imgPosition="object-center"
                   badgeText="Laminates & Display Counter"
-                  className="h-[30vh] min-h-[200px] max-h-[320px] w-full rounded-xl"
+                  className="aspect-[4/5] max-h-[400px] w-full rounded-xl sm:aspect-[4/4]"
                 />
               </div>
             </div>

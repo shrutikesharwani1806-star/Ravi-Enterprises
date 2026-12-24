@@ -36,7 +36,7 @@ export default function HeritageEditSection() {
   const { siteMedia } = useStore();
 
   return (
-    <section className="glass-mist-band royal-section-py relative overflow-hidden text-ocean-950">
+    <section className="glass-mist-band section-band royal-section-py relative text-ocean-950">
       <div className="glass-dot-matrix-dark pointer-events-none absolute inset-0 opacity-30" />
 
       <div className="royal-container relative">
@@ -131,13 +131,14 @@ export default function HeritageEditSection() {
                     motif={item.motif}
                     variant="dark"
                     imgPosition="object-center"
+                    priority
                     cardData={{
                       kind: "slotText",
                       id: item.id,
                       title: item.title,
                       subtitle: item.subtitle,
                     }}
-                    className="aspect-[3/4] w-full rounded-2xl"
+                    className="aspect-[4/5] w-full rounded-2xl sm:aspect-[3/4]"
                   />
                 </div>
                 <div className="mt-3 text-center">

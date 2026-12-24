@@ -12,9 +12,9 @@ export const metadata = {
 
 export default function OurStoryPage() {
   return (
-    <div className="glass-mist-band text-ocean-950">
+    <div className="glass-mist-band section-shell text-ocean-950">
       {/* Intro Hero */}
-      <section className="glass-ocean-band py-[7.5vh] text-ice-50 sm:py-[9.5vh]">
+      <section className="glass-ocean-band section-shell py-[6.5vh] text-ice-50 sm:py-[8.5vh]">
         <div className="royal-container text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-glacier-200">
             Serving Since {STORE_INFO.openedDate} • {STORE_INFO.experience}
@@ -35,7 +35,7 @@ export default function OurStoryPage() {
       </section>
 
       {/* Real Showroom Gallery */}
-      <section id="showroom-gallery" className="royal-container royal-section-py">
+      <section id="showroom-gallery" className="royal-container royal-section-py w-full">
         <ShowroomGallery />
 
         {/* 3 Highlights */}

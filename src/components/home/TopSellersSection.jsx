@@ -56,7 +56,7 @@ export default function TopSellersSection() {
   }));
 
   return (
-    <section className="glass-ocean-band royal-section-py relative overflow-hidden text-ice-50">
+    <section className="glass-ocean-band section-band royal-section-py relative text-ice-50">
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
 
       <div className="royal-container relative">
@@ -82,18 +82,22 @@ export default function TopSellersSection() {
         </div>
 
         {/* Numbered 01-05 Frosted Glass Row */}
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {TOP_FIVE_SELLING.map((item) => (
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+          {TOP_FIVE_SELLING.map((item, idx) => (
             <Link
               key={item.rank}
               href={`/shop?category=${item.category}`}
-              className="glass-surface group relative flex flex-col justify-between overflow-hidden rounded-2xl p-4 transition duration-300 hover:-translate-y-1 hover:border-white/55"
+              className={`glass-surface group relative flex flex-col justify-between overflow-hidden rounded-2xl p-3.5 transition duration-300 hover:-translate-y-1 hover:border-white/55 sm:p-4 ${
+                idx === TOP_FIVE_SELLING.length - 1 ? "col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="h-14 w-14 overflow-hidden rounded-xl border border-white/30 bg-ocean-950/60">
+                <div className="h-12 w-12 overflow-hidden rounded-xl border border-white/30 bg-ocean-950/60 sm:h-14 sm:w-14">
                   <img
                     src={item.image}
                     alt={item.title}
+                    loading="eager"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
                   />
                 </div>
@@ -118,7 +122,7 @@ export default function TopSellersSection() {
         <div className="mt-12 border-t border-white/15 pt-8">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-medium text-glacier-200">
-              Hover any card to expand • Click to open full gallery view (
+              Hover (desktop) or tap (phone) any card to expand • Tap expand icon for full view (
               {topProducts.length} Highlights)
             </p>
           </div>

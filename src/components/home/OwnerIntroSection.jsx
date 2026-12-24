@@ -55,7 +55,7 @@ export default function OwnerIntroSection() {
   return (
     <section
       id="owner-intro"
-      className="glass-ocean-band royal-section-py relative overflow-hidden border-t border-white/15 text-ice-50"
+      className="glass-ocean-band section-band royal-section-py relative border-t border-white/15 text-ice-50"
     >
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
 
@@ -74,10 +74,10 @@ export default function OwnerIntroSection() {
         </div>
 
         {/* 1 Owner Left (Rocky) | Center Bio & Details | 1 Owner Right (Raviendra) */}
-        <div className="mt-10 grid grid-cols-2 items-start gap-5 lg:grid-cols-12 lg:gap-7">
+        <div className="mt-10 grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-12 lg:gap-7">
           {/* LEFT: 1st Owner Portrait — Rocky (Rakesh) */}
           <div className="col-span-1 lg:col-span-3 lg:order-1">
-            <div className="glass-surface overflow-hidden rounded-3xl p-2.5">
+            <div className="glass-surface overflow-hidden rounded-3xl p-2 sm:p-2.5">
               <EditorialImage
                 src={siteMedia.ownerSecondary || rockyProfile.image}
                 slotId="re-owner-rocky"
@@ -88,18 +88,18 @@ export default function OwnerIntroSection() {
                 imgPosition="object-top"
                 className="aspect-[3/4] w-full rounded-2xl"
               />
-              <div className="px-2 pb-2 pt-3 text-center">
-                <p className="font-serif text-lg font-semibold text-white">
+              <div className="px-1.5 pb-1.5 pt-2.5 text-center sm:px-2 sm:pb-2 sm:pt-3">
+                <p className="font-serif text-base font-semibold text-white sm:text-lg">
                   {rockyProfile.name}
                 </p>
-                <p className="mt-0.5 text-[11px] font-medium text-glacier-200">
+                <p className="mt-0.5 text-[10px] font-medium text-glacier-200 sm:text-[11px]">
                   Client Dealing &amp; Showroom Care
                 </p>
                 <a
                   href={`tel:+91${rockyProfile.mobile}`}
-                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-ocean-950"
+                  className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded-full border border-white/25 bg-white/10 px-2 py-1.5 text-[11px] font-semibold text-white transition hover:bg-white hover:text-ocean-950 sm:mt-2.5 sm:gap-1.5 sm:px-3 sm:text-xs"
                 >
-                  <Phone className="h-3 w-3" />
+                  <Phone className="h-3 w-3 shrink-0" />
                   <span>{rockyProfile.mobile}</span>
                 </a>
               </div>
@@ -108,7 +108,7 @@ export default function OwnerIntroSection() {
 
           {/* RIGHT: 2nd Owner Portrait — Raviendra (Ravi) */}
           <div className="col-span-1 lg:col-span-3 lg:order-3">
-            <div className="glass-surface overflow-hidden rounded-3xl p-2.5">
+            <div className="glass-surface overflow-hidden rounded-3xl p-2 sm:p-2.5">
               <EditorialImage
                 src={siteMedia.owner || raviProfile.image}
                 slotId="re-owner-ravi"
@@ -119,18 +119,18 @@ export default function OwnerIntroSection() {
                 imgPosition="object-top"
                 className="aspect-[3/4] w-full rounded-2xl"
               />
-              <div className="px-2 pb-2 pt-3 text-center">
-                <p className="font-serif text-lg font-semibold text-white">
+              <div className="px-1.5 pb-1.5 pt-2.5 text-center sm:px-2 sm:pb-2 sm:pt-3">
+                <p className="font-serif text-base font-semibold text-white sm:text-lg">
                   {raviProfile.name}
                 </p>
-                <p className="mt-0.5 text-[11px] font-medium text-glacier-200">
+                <p className="mt-0.5 text-[10px] font-medium text-glacier-200 sm:text-[11px]">
                   Marketing &amp; Brand Curation
                 </p>
                 <a
                   href={`tel:+91${raviProfile.mobile}`}
-                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-ocean-950"
+                  className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded-full border border-white/25 bg-white/10 px-2 py-1.5 text-[11px] font-semibold text-white transition hover:bg-white hover:text-ocean-950 sm:mt-2.5 sm:gap-1.5 sm:px-3 sm:text-xs"
                 >
-                  <Phone className="h-3 w-3" />
+                  <Phone className="h-3 w-3 shrink-0" />
                   <span>{raviProfile.mobile}</span>
                 </a>
               </div>

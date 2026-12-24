@@ -54,7 +54,8 @@ export default function ProductCard({ product, theme = "dark" }) {
             occasion: product.occasion,
             description: product.description,
           }}
-          className="aspect-[4/4] w-full sm:aspect-[3/4]"
+          lazy
+          className="aspect-[4/5] w-full sm:aspect-[3/4]"
         />
       </Link>
 

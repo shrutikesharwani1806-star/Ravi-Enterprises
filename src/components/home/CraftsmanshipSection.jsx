@@ -25,7 +25,7 @@ export default function CraftsmanshipSection() {
   ];
 
   return (
-    <section className="glass-mist-band royal-section-py relative overflow-hidden text-ocean-950">
+    <section className="glass-mist-band section-band royal-section-py relative text-ocean-950">
       <div className="glass-dot-matrix-dark pointer-events-none absolute inset-0 opacity-25" />
 
       <div className="royal-container relative">

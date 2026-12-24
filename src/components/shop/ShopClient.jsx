@@ -286,6 +286,7 @@ export default function ShopClient() {
         <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <button
             type="button"
+            suppressHydrationWarning
             onClick={() => handleCategoryChange("all")}
             className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
               selectedCategory === "all"
@@ -299,6 +300,7 @@ export default function ShopClient() {
             <button
               key={cat.id}
               type="button"
+              suppressHydrationWarning
               onClick={() => handleCategoryChange(cat.id)}
               className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
                 selectedCategory === cat.id
@@ -351,6 +353,7 @@ export default function ShopClient() {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
             <input
               type="text"
+              suppressHydrationWarning
               value={searchTerm}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search Century, Virgo, Hettich, Sleek, Elica, Kutchina, Dorset, Glass..."
@@ -376,6 +379,7 @@ export default function ShopClient() {
               <SlidersHorizontal className="h-4 w-4 text-ocean-900" />
               <select
                 value={sortBy}
+                suppressHydrationWarning
                 onChange={(e) => setSortBy(e.target.value)}
                 className="rounded-xl border border-ocean-900/20 bg-white/85 px-3 py-2 text-xs font-medium text-ocean-950 focus:border-ocean-800 focus:outline-none"
               >

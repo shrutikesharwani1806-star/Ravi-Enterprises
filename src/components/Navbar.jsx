@@ -107,13 +107,13 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-white/15 bg-ocean-950/75 text-ice-50 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 w-full border-b border-white/15 bg-ocean-950/95 text-ice-50 md:bg-ocean-950/88 md:backdrop-blur-md">
         {/* Top Frosted Info Bar */}
-        <div className="border-b border-white/10 bg-ocean-950/60 px-[3vw] py-1.5 text-center text-[10px] tracking-[0.12em] text-glacier-200 uppercase sm:text-[11px] sm:tracking-[0.16em]">
+        <div className="w-full border-b border-white/10 bg-ocean-950/80 px-[3vw] py-1.5 text-center text-[9.5px] leading-snug tracking-[0.08em] text-glacier-200 uppercase sm:text-[11px] sm:tracking-[0.16em]">
           {STORE_INFO.showroomAlias} • Hardi Road, Burhar • {STORE_INFO.hours} ({STORE_INFO.closedDay})
         </div>
 
-        <div className="royal-container flex min-h-[7.2vh] items-center justify-between py-2.5">
+        <div className="royal-container flex min-h-[60px] items-center justify-between gap-2 py-2 lg:min-h-[7.2vh]">
           {/* Brand Emblem + Wordmark */}
           <Link
             href="/"
@@ -130,11 +130,11 @@ export default function Navbar() {
               decoding="async"
               className="h-10 w-10 shrink-0 rounded-full object-contain shadow-glass sm:h-11 sm:w-11"
             />
-            <div className="leading-none">
-              <span className="block font-serif text-lg font-semibold tracking-[0.1em] text-ice-50 sm:text-xl lg:text-2xl">
+            <div className="min-w-0 leading-none">
+              <span className="block whitespace-nowrap font-serif text-[15px] font-semibold tracking-[0.06em] text-ice-50 sm:text-xl sm:tracking-[0.1em] lg:text-2xl">
                 RAVI ENTERPRISES
               </span>
-              <span className="mt-0.5 block text-[8px] font-medium uppercase tracking-[0.26em] text-glacier-200 sm:text-[9px]">
+              <span className="mt-0.5 block truncate text-[8px] font-medium uppercase tracking-[0.18em] text-glacier-200 sm:text-[9px] sm:tracking-[0.26em]">
                 New Kaanch Ghar • Burhar
               </span>
             </div>

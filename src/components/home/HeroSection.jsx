@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -21,11 +20,6 @@ export default function HeroSection() {
 
   const rawHeroSrc = siteMedia.hero || "/opt/shop-outside.webp";
   const heroSrc = resolveOptimizedImageSrc(rawHeroSrc, 1200);
-  const [heroImgLoaded, setHeroImgLoaded] = useState(true);
-
-  useEffect(() => {
-    setHeroImgLoaded(true);
-  }, [heroSrc]);
 
   const heroFocal = slotTextOverrides?.["re-hero-cover"]?.focalPosition || "50% 45%";
   const heroLaptopFocal =
@@ -53,12 +47,12 @@ export default function HeroSection() {
     });
 
   return (
-    <section className="glass-ocean-band relative overflow-hidden text-ice-50">
+    <section className="glass-ocean-band section-hero relative overflow-hidden text-ice-50">
       {/* Atmospheric Luminous Glass Waves & Dot Matrix */}
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-glacier-300/20 blur-[110px]"
+        className="pointer-events-none absolute -left-24 -top-24 h-[42vw] max-h-[380px] w-[42vw] max-w-[380px] rounded-full bg-glacier-300/20 blur-[110px]"
       />
 
       {/* Admin Quick Controls */}
@@ -81,8 +75,8 @@ export default function HeroSection() {
         </div>
       )}
 
-      <div className="royal-container relative z-10 py-[5.5vh] lg:py-[7.5vh]">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-[4vw]">
+      <div className="royal-container relative z-10 py-[4vh] lg:py-[5.5vh]">
+        <div className="grid grid-cols-1 items-center gap-[4vh] lg:grid-cols-12 lg:gap-[4vw]">
           {/* Left Minimal Editorial Hero */}
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-glacier-100 backdrop-blur-md sm:text-[11px]">
@@ -161,17 +155,16 @@ export default function HeroSection() {
                 <img
                   src={heroSrc}
                   alt="Ravi Enterprises New Kaanch Ghar Showroom Exterior in Burhar"
+                  loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  onLoad={() => setHeroImgLoaded(true)}
-                  onError={() => setHeroImgLoaded(true)}
                   style={{
                     "--lss-pos-mobile": heroFocal,
                     "--lss-pos-laptop": heroLaptopContain ? "50% 50%" : heroLaptopFocal,
                   }}
-                  className={`lss-responsive-img-pos aspect-[4/5] max-h-[520px] w-full transition-opacity duration-300 ${
-                    heroImgLoaded ? "opacity-100" : "opacity-0"
-                  } ${heroLaptopContain ? "object-contain" : "object-cover"}`}
+                  className={`lss-responsive-img-pos aspect-[4/5] w-full max-h-[68vh] sm:aspect-[3/4] lg:aspect-[4/5] lg:max-h-[540px] ${
+                    heroLaptopContain ? "object-contain" : "object-cover"
+                  }`}
                 />
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ocean-950/95 via-ocean-950/60 to-transparent p-4">

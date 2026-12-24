@@ -9,7 +9,7 @@ export default function StylingGuideSection() {
   const { siteMedia } = useStore();
 
   return (
-    <section className="glass-ocean-band royal-section-py relative overflow-hidden text-ice-50">
+    <section className="glass-ocean-band section-band royal-section-py relative text-ice-50">
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
       <div className="royal-container relative grid grid-cols-1 items-center gap-[5vh] lg:grid-cols-12 lg:gap-[3.5vw]">
         {/* Left Copy */}
@@ -61,7 +61,7 @@ export default function StylingGuideSection() {
                   title: look.title,
                   subtitle: look.subtitle,
                 }}
-                className="aspect-[3/4] w-full rounded-xl"
+                className="aspect-[4/5] w-full rounded-xl sm:aspect-[3/4]"
               />
               <div className="mt-3 text-center">
                 <h3 className="font-serif text-lg font-semibold text-ocean-950">

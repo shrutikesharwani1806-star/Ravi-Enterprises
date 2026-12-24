@@ -31,28 +31,18 @@ function readFileAsDataUrl(file) {
 
 function CategoryCard({
   category,
-  index,
-  revealed,
   isFlowMode,
   isAdmin,
   onDeleteCustom,
+  lazy = false,
 }) {
   return (
     <div
-      style={
+      className={
         isFlowMode
-          ? undefined
-          : { transitionDelay: revealed ? `${index * 80}ms` : "0ms" }
-      }
-      className={`${
-        isFlowMode
-          ? "w-[52vw] min-w-[180px] max-w-[240px] shrink-0 pr-3 sm:w-[215px] sm:pr-4 lg:w-[230px]"
+          ? "w-[62vw] min-w-[185px] max-w-[250px] shrink-0 pr-3 sm:w-[28vw] sm:max-w-[235px] sm:pr-4 lg:w-[16.5vw] lg:max-w-[240px]"
           : "h-full"
-      } transition-all duration-700 ease-out ${
-        isFlowMode || revealed
-          ? "translate-x-0 opacity-100"
-          : "translate-x-12 opacity-0"
-      }`}
+      }
     >
       <div className="glass-surface-light group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-ocean-700/40">
         {isAdmin && category.isCustom && (
@@ -90,7 +80,8 @@ function CategoryCard({
               subtitle: category.countLabel,
             }}
             showSlotHint={false}
-            className="aspect-[4/4] w-full sm:aspect-[3/4]"
+            lazy
+            className="aspect-[4/5] w-full sm:aspect-[3/4]"
           />
           <div className="flex flex-1 flex-col justify-between p-3.5 text-center">
             <div>
@@ -124,7 +115,6 @@ export default function CategoriesSection() {
     addCustomCategory,
     removeCustomCategory,
   } = useStore();
-  const sectionRef = useRef(null);
   const scrollRef = useRef(null);
   const scrollPosRef = useRef(0);
   const dragStateRef = useRef({
@@ -135,11 +125,12 @@ export default function CategoriesSection() {
   });
   const interactCooldownRef = useRef(null);
 
-  const [revealed, setRevealed] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isManualPaused, setIsManualPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [isTrackVisible, setIsTrackVisible] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [cardMode, setCardMode] = useState("category"); // "category" | "subcategory" | "card"
@@ -165,26 +156,28 @@ export default function CategoriesSection() {
       ? subCategories
       : subCategories.filter((s) => s.parentId === subFilter);
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   const shouldFlow = topCategories.length > 8;
   const isAutoPaused = isHovered || isManualPaused || isDragging || isInteracting;
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia) {
+      setIsTouchDevice(window.matchMedia("(pointer: coarse)").matches);
+    }
+  }, []);
+
+  // Pause auto-scroll RAF when the horizontal track is offscreen so scrolling elsewhere stays 0% CPU
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || !shouldFlow || isTouchDevice || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => setIsTrackVisible(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [shouldFlow, isTouchDevice]);
 
   const pauseBrieflyForManualInput = useCallback((ms = 800) => {
     setIsInteracting(true);
@@ -204,16 +197,17 @@ export default function CategoriesSection() {
     };
   }, []);
 
-  // Smooth automatic horizontal scrolling (pauses on hover, drag, touch, or manual pause)
+  // Smooth automatic horizontal scrolling (desktop only when visible & not paused; touch devices swipe natively)
   useEffect(() => {
-    if (!shouldFlow || isAutoPaused) return;
+    if (!shouldFlow || isTouchDevice || isAutoPaused || !isTrackVisible) return;
     const el = scrollRef.current;
     if (!el) return;
 
     scrollPosRef.current = el.scrollLeft;
     let rafId = 0;
     let lastTime = performance.now();
-    const speedPxPerSec = 52;
+    let lastWritten = Math.round(el.scrollLeft);
+    const speedPxPerSec = 46;
 
     const step = (now) => {
       const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
@@ -226,7 +220,11 @@ export default function CategoriesSection() {
           nextPos -= halfWidth;
         }
         scrollPosRef.current = nextPos;
-        el.scrollLeft = nextPos;
+        const rounded = Math.round(nextPos);
+        if (rounded !== lastWritten) {
+          el.scrollLeft = rounded;
+          lastWritten = rounded;
+        }
       }
 
       rafId = requestAnimationFrame(step);
@@ -234,7 +232,7 @@ export default function CategoriesSection() {
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [shouldFlow, isAutoPaused, topCategories.length]);
+  }, [shouldFlow, isAutoPaused, isTrackVisible, topCategories.length]);
 
   // Desktop click-and-drag horizontal manual scrolling
   useEffect(() => {
@@ -300,25 +298,30 @@ export default function CategoriesSection() {
   };
 
   const handleTrackScroll = () => {
+    if (isTouchDevice) return;
     const el = scrollRef.current;
     if (!el) return;
     const halfWidth = el.scrollWidth / 2;
     if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
       el.scrollLeft -= halfWidth;
     }
-    scrollPosRef.current = el.scrollLeft;
+    if (isAutoPaused) {
+      scrollPosRef.current = el.scrollLeft;
+    }
   };
 
   const handleManualStep = (direction) => {
     const el = scrollRef.current;
     if (!el) return;
-    pauseBrieflyForManualInput(750);
-    const halfWidth = el.scrollWidth / 2;
-    if (direction < 0 && el.scrollLeft < 40 && halfWidth > 0) {
-      el.scrollLeft += halfWidth;
-      scrollPosRef.current = el.scrollLeft;
+    if (!isTouchDevice) {
+      pauseBrieflyForManualInput(750);
+      const halfWidth = el.scrollWidth / 2;
+      if (direction < 0 && el.scrollLeft < 40 && halfWidth > 0) {
+        el.scrollLeft += halfWidth;
+        scrollPosRef.current = el.scrollLeft;
+      }
     }
-    el.scrollBy({ left: direction * 280, behavior: "smooth" });
+    el.scrollBy({ left: direction * 260, behavior: "smooth" });
   };
 
   const handleFilePick = async (e) => {
@@ -360,18 +363,11 @@ export default function CategoriesSection() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      className="glass-mist-band royal-section-py relative overflow-x-hidden text-ocean-950"
-    >
+    <section className="glass-mist-band section-band royal-section-py relative text-ocean-950">
       <div className="glass-dot-matrix-dark pointer-events-none absolute inset-0 opacity-25" />
 
       <div className="royal-container relative">
-        <div
-          className={`flex flex-col justify-between gap-4 transition-all duration-700 sm:flex-row sm:items-end ${
-            revealed ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
-          }`}
-        >
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-ocean-700">
               Showroom Categories
@@ -428,6 +424,7 @@ export default function CategoriesSection() {
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
+                  suppressHydrationWarning
                   onClick={() => setIsManualPaused((prev) => !prev)}
                   className="glass-surface-light inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-ocean-950 transition hover:bg-white"
                   aria-label={isManualPaused ? "Resume automatic scroll" : "Pause automatic scroll"}
@@ -446,6 +443,7 @@ export default function CategoriesSection() {
                 </button>
                 <button
                   type="button"
+                  suppressHydrationWarning
                   onClick={() => handleManualStep(-1)}
                   aria-label="Scroll categories left manually"
                   title="Scroll Left Manually"
@@ -455,6 +453,7 @@ export default function CategoriesSection() {
                 </button>
                 <button
                   type="button"
+                  suppressHydrationWarning
                   onClick={() => handleManualStep(1)}
                   aria-label="Scroll categories right manually"
                   title="Scroll Right Manually"
@@ -474,8 +473,12 @@ export default function CategoriesSection() {
               onMouseDown={handleTrackMouseDown}
               onClickCapture={handleTrackClickCapture}
               onDragStart={(e) => e.preventDefault()}
-              onTouchStart={() => pauseBrieflyForManualInput(1500)}
-              onTouchEnd={() => pauseBrieflyForManualInput(900)}
+              onTouchStart={() => {
+                if (!isTouchDevice) pauseBrieflyForManualInput(1500);
+              }}
+              onTouchEnd={() => {
+                if (!isTouchDevice) pauseBrieflyForManualInput(900);
+              }}
               onWheel={(e) => {
                 if (Math.abs(e.deltaX) > 0 || e.shiftKey) {
                   pauseBrieflyForManualInput(900);
@@ -487,31 +490,30 @@ export default function CategoriesSection() {
               }`}
             >
               <div className="flex shrink-0 items-stretch">
-                {topCategories.map((category, index) => (
+                {topCategories.map((category) => (
                   <CategoryCard
                     key={`flow-a-${category.id}`}
                     category={category}
-                    index={index}
-                    revealed={revealed}
                     isFlowMode
                     isAdmin={isAdmin}
                     onDeleteCustom={removeCustomCategory}
                   />
                 ))}
               </div>
-              <div className="flex shrink-0 items-stretch" aria-hidden="true">
-                {topCategories.map((category, index) => (
-                  <CategoryCard
-                    key={`flow-b-${category.id}`}
-                    category={category}
-                    index={index}
-                    revealed={revealed}
-                    isFlowMode
-                    isAdmin={isAdmin}
-                    onDeleteCustom={removeCustomCategory}
-                  />
-                ))}
-              </div>
+              {!isTouchDevice && (
+                <div className="flex shrink-0 items-stretch" aria-hidden="true">
+                  {topCategories.map((category) => (
+                    <CategoryCard
+                      key={`flow-b-${category.id}`}
+                      category={category}
+                      isFlowMode
+                      lazy
+                      isAdmin={isAdmin}
+                      onDeleteCustom={removeCustomCategory}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ) : (
@@ -520,12 +522,10 @@ export default function CategoriesSection() {
               topCategories.length === 8 ? "xl:grid-cols-8" : "xl:grid-cols-5"
             } xl:gap-[1.2vw]`}
           >
-            {topCategories.map((category, index) => (
+            {topCategories.map((category) => (
               <CategoryCard
                 key={category.id}
                 category={category}
-                index={index}
-                revealed={revealed}
                 isFlowMode={false}
                 isAdmin={isAdmin}
                 onDeleteCustom={removeCustomCategory}
@@ -552,6 +552,7 @@ export default function CategoriesSection() {
                   <button
                     key={grp.id}
                     type="button"
+                    suppressHydrationWarning
                     onClick={() => setSubFilter(grp.id)}
                     className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                       subFilter === grp.id
@@ -604,6 +605,7 @@ export default function CategoriesSection() {
                           subtitle: sub.countLabel,
                         }}
                         showSlotHint={false}
+                        lazy
                         className="aspect-[3/4] w-full"
                       />
                       {sub.brandCode && (

@@ -19,8 +19,8 @@ export default function ContactPage() {
   const { siteMedia } = useStore();
 
   return (
-    <div className="glass-mist-band text-ocean-950">
-      <section className="glass-ocean-band py-[7vh] text-ice-50 sm:py-[8.5vh]">
+    <div className="glass-mist-band section-shell text-ocean-950">
+      <section className="glass-ocean-band section-shell py-[6.5vh] text-ice-50 sm:py-[8vh]">
         <div className="royal-container text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-glacier-200">
             Visit Showroom • {STORE_INFO.hoursFull}
@@ -36,7 +36,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="royal-container royal-section-py">
+      <section className="royal-container royal-section-py w-full">
         <div className="grid grid-cols-1 gap-[4.5vh] lg:grid-cols-12 lg:gap-[3.5vw]">
           {/* Real Showroom Info & Photo */}
           <div className="space-y-6 lg:col-span-5">

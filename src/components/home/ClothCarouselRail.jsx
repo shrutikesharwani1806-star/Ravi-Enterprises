@@ -170,7 +170,7 @@ export default function ClothCarouselRail() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative mx-auto flex h-[230px] w-full items-center justify-center overflow-hidden sm:h-[295px] md:h-[315px] lg:h-[325px]">
+      <div className="relative mx-auto flex h-[310px] w-full items-center justify-center overflow-hidden sm:h-[330px] lg:h-[345px]">
         {railCards.map((card, index) => {
           const offset = getCircularOffset(index, activeIndex, total);
           const prevOffset = prevOffsetsRef.current[card.id] ?? offset;
@@ -225,7 +225,7 @@ export default function ClothCarouselRail() {
                   : "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease",
                 pointerEvents: Math.abs(offset) <= 1 ? "auto" : "none",
               }}
-              className={`group absolute block h-[210px] w-[155px] overflow-hidden rounded-2xl border bg-ocean-950 shadow-glass sm:h-[270px] sm:w-[195px] md:h-[290px] md:w-[210px] ${
+              className={`group absolute block aspect-[3/4] w-[48vw] min-w-[170px] max-w-[215px] overflow-hidden rounded-2xl border bg-ocean-950 shadow-glass sm:w-[205px] ${
                 offset === 0
                   ? "border-white/60"
                   : "border-white/25 hover:border-white/50"
@@ -255,6 +255,7 @@ export default function ClothCarouselRail() {
       <div className="mt-4 flex items-center justify-between gap-2 px-1">
         <button
           type="button"
+          suppressHydrationWarning
           onClick={() => step(-1)}
           aria-label="Previous slide"
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-ice-50 transition hover:bg-white hover:text-ocean-950"
@@ -268,6 +269,7 @@ export default function ClothCarouselRail() {
               <button
                 key={c.id}
                 type="button"
+                suppressHydrationWarning
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Show slide ${idx + 1}`}
                 className={`h-1.5 rounded-full transition-all ${
@@ -286,6 +288,7 @@ export default function ClothCarouselRail() {
 
         <button
           type="button"
+          suppressHydrationWarning
           onClick={() => step(1)}
           aria-label="Next slide"
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-ice-50 transition hover:bg-white hover:text-ocean-950"

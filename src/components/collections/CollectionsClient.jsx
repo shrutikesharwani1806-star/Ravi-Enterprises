@@ -16,9 +16,9 @@ export default function CollectionsClient() {
   } = useStore();
 
   return (
-    <div className="glass-mist-band text-ocean-950">
+    <div className="glass-mist-band section-shell text-ocean-950">
       {/* Header */}
-      <section className="glass-ocean-band py-[7vh] text-ice-50 sm:py-[9vh]">
+      <section className="glass-ocean-band section-shell py-[6vh] text-ice-50 sm:py-[8vh]">
         <div className="royal-container text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-glacier-200">
             Curated Showroom Divisions
@@ -67,7 +67,7 @@ export default function CollectionsClient() {
             return (
               <section
                 key={col.id}
-                className={`royal-section-py ${
+                className={`section-band royal-section-py ${
                   isDark
                     ? "glass-ocean-band text-ice-50"
                     : "glass-mist-band text-ocean-950"

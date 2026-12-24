@@ -36,8 +36,8 @@ const INTERIOR_NOTES = [
 
 export default function StylingGuidePage() {
   return (
-    <div className="glass-mist-band text-ocean-950">
-      <section className="glass-ocean-band py-[7.5vh] text-ice-50">
+    <div className="glass-mist-band section-shell text-ocean-950">
+      <section className="glass-ocean-band section-shell py-[6.5vh] text-ice-50">
         <div className="royal-container text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-glacier-200">
             Ravi Enterprises • Interior Planning Guide
@@ -55,7 +55,7 @@ export default function StylingGuidePage() {
         </div>
       </section>
 
-      <section className="royal-container royal-section-py">
+      <section className="royal-container royal-section-py w-full">
         <StylingLooksGrid />
 
         {/* Room by Room Material Cards */}

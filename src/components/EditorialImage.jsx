@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Camera, Layers, Loader2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { Camera, Layers } from "lucide-react";
 import { CONSTANT_SLOT_IDS } from "@/data/railDefaults";
 import { useStore } from "@/context/StoreContext";
 import { resolveOptimizedImageSrc } from "@/lib/imageUrl";
@@ -35,31 +35,17 @@ export default function EditorialImage({
   badgeText,
   showSlotHint = true,
   priority = false,
+  lazy = true,
 }) {
-  const { isOwnerLoggedIn, setActiveImageAction, slotTextOverrides, storeLoaded } =
+  const { isOwnerLoggedIn, setActiveImageAction, slotTextOverrides } =
     useStore();
   const [pressing, setPressing] = useState(false);
-  const [imgError, setImgError] = useState(false);
-  const [imgLoaded, setImgLoaded] = useState(false);
-  const imgRef = useRef(null);
+  const [failedSrc, setFailedSrc] = useState("");
   const timerRef = useRef(null);
   const longPressFiredRef = useRef(false);
 
   const resolvedSrc = resolveOptimizedImageSrc(src, priority ? 1200 : 900);
-
-  useEffect(() => {
-    setImgError(false);
-    if (
-      resolvedSrc &&
-      imgRef.current &&
-      imgRef.current.complete &&
-      imgRef.current.naturalWidth > 0
-    ) {
-      setImgLoaded(true);
-    } else {
-      setImgLoaded(false);
-    }
-  }, [resolvedSrc]);
+  const imgError = Boolean(resolvedSrc && failedSrc === resolvedSrc);
 
   const isConstantSlot = Boolean(slotId && CONSTANT_SLOT_IDS.includes(slotId));
   const canAdminManage = Boolean(isOwnerLoggedIn && slotId && !isConstantSlot);
@@ -123,25 +109,6 @@ export default function EditorialImage({
       longPressFiredRef.current = false;
     }
   };
-
-  if (!src && !storeLoaded && slotId && !isConstantSlot) {
-    const isDarkLoader = variant === "dark";
-    return (
-      <div
-        className={`relative flex flex-col items-center justify-center overflow-hidden ${
-          isDarkLoader
-            ? "bg-ocean-950/85 text-glacier-200"
-            : "bg-ice-200/80 text-ocean-900"
-        } ${className}`}
-      >
-        <div className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-br from-transparent via-white/10 to-transparent" />
-        <Loader2 className="relative z-10 h-6 w-6 animate-spin" />
-        <span className="relative z-10 mt-2 text-[10px] font-medium uppercase tracking-[0.18em] opacity-80">
-          Loading...
-        </span>
-      </div>
-    );
-  }
 
   if (!src && canAdminManage) {
     return (
@@ -211,18 +178,13 @@ export default function EditorialImage({
         } ${canAdminManage ? "select-none" : ""} ${className}`}
       >
         <img
-          ref={imgRef}
           src={resolvedSrc}
           alt={alt || MOTIF_TITLES[motif] || "Ravi Enterprises"}
           draggable={false}
-          loading={priority ? "eager" : "lazy"}
+          loading={priority || !lazy ? "eager" : "lazy"}
           decoding="async"
-          fetchPriority={priority ? "high" : "low"}
-          onLoad={() => setImgLoaded(true)}
-          onError={() => {
-            setImgError(true);
-            setImgLoaded(true);
-          }}
+          fetchPriority={priority ? "high" : "auto"}
+          onError={() => setFailedSrc(resolvedSrc)}
           style={{
             "--lss-pos-mobile": savedFocalPosition || defaultImgPosition,
             "--lss-pos-laptop": laptopWantsCover
@@ -235,19 +197,8 @@ export default function EditorialImage({
                 ? "bg-ocean-950/95 object-contain md:object-cover"
                 : "bg-ocean-950/95 object-contain"
               : `object-cover ${savedFocalPosition || laptopWantsCover ? "" : imgPosition}`
-          } transition-all duration-300 group-hover:scale-105 ${
-            imgLoaded ? "opacity-100" : "opacity-0"
-          }`}
+          } transition-transform duration-300 group-hover:scale-105`}
         />
-        {!imgLoaded && (
-          <div
-            className={`pointer-events-none absolute inset-0 z-10 animate-pulse ${
-              variant === "dark"
-                ? "bg-gradient-to-br from-ocean-950/85 via-ocean-900/70 to-ocean-950/85"
-                : "bg-gradient-to-br from-ice-200/85 via-white/60 to-ice-200/85"
-            }`}
-          />
-        )}
         {badgeText && (
           <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-ocean-950/65 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ice-50 backdrop-blur-md">
             {badgeText}

@@ -26,7 +26,7 @@ const cached =
     lastError: "",
   });
 
-const FAILURE_COOLDOWN_MS = 25000;
+const FAILURE_COOLDOWN_MS = 3000;
 
 export async function connectToDatabase() {
   const uri = process.env.MONGODB_URI;
@@ -52,8 +52,8 @@ export async function connectToDatabase() {
         minPoolSize: 1,
         autoSelectFamily: true,
         autoSelectFamilyAttemptTimeout: 5000,
-        serverSelectionTimeoutMS: 20000,
-        connectTimeoutMS: 15000,
+        serverSelectionTimeoutMS: 15000,
+        connectTimeoutMS: 12000,
         socketTimeoutMS: 20000,
       })
       .then((mongooseInstance) => {
