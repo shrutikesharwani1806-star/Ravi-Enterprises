@@ -107,7 +107,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-white/15 bg-ocean-950/95 text-ice-50 md:bg-ocean-950/88 md:backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-white/15 bg-ocean-950/95 text-ice-50">
         {/* Top Frosted Info Bar */}
         <div className="w-full border-b border-white/10 bg-ocean-950/80 px-[3vw] py-1.5 text-center text-[9.5px] leading-snug tracking-[0.08em] text-glacier-200 uppercase sm:text-[11px] sm:tracking-[0.16em]">
           {STORE_INFO.showroomAlias} • Hardi Road, Burhar • {STORE_INFO.hours} ({STORE_INFO.closedDay})
@@ -247,7 +247,7 @@ export default function Navbar() {
                 {isAdmin && (
                   <Link
                     href="/owner"
-                    className="hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-ocean-950 shadow-sm transition hover:bg-ice-100 lg:inline-flex"
+                    className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-ocean-950 shadow-sm transition hover:bg-ice-100 lg:inline-flex"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>Admin Studio</span>
@@ -263,7 +263,7 @@ export default function Navbar() {
                     }
                   }}
                   title="Logout"
-                  className="hidden items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-medium text-ice-50 transition hover:border-red-300 hover:bg-red-950/60 hover:text-red-200 lg:inline-flex"
+                  className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-medium text-ice-50 transition hover:border-red-300 hover:bg-red-950/60 hover:text-red-200 lg:inline-flex"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span>Logout</span>
@@ -328,7 +328,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/sign-in"
-                className="hidden items-center gap-2 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold text-ocean-950 shadow-sm transition hover:bg-ice-100 lg:inline-flex"
+                className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold text-ocean-950 shadow-sm transition hover:bg-ice-100 lg:inline-flex"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Sign In</span>

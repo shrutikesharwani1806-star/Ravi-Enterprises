@@ -44,7 +44,7 @@ function CategoryCard({
           : "h-full"
       }
     >
-      <div className="glass-surface-light group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-ocean-700/40">
+      <div className="glass-surface-light group relative flex h-full flex-col overflow-hidden rounded-2xl transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-ocean-700/40">
         {isAdmin && category.isCustom && (
           <button
             type="button"
@@ -80,7 +80,7 @@ function CategoryCard({
               subtitle: category.countLabel,
             }}
             showSlotHint={false}
-            lazy
+            lazy={lazy}
             className="aspect-[4/5] w-full sm:aspect-[3/4]"
           />
           <div className="flex flex-1 flex-col justify-between p-3.5 text-center">
@@ -190,12 +190,15 @@ export default function CategoriesSection() {
   }, []);
 
   useEffect(() => {
+    const handlePageScroll = () => pauseBrieflyForManualInput(250);
+    window.addEventListener("scroll", handlePageScroll, { passive: true });
     return () => {
+      window.removeEventListener("scroll", handlePageScroll);
       if (interactCooldownRef.current) {
         clearTimeout(interactCooldownRef.current);
       }
     };
-  }, []);
+  }, [pauseBrieflyForManualInput]);
 
   // Smooth automatic horizontal scrolling (desktop only when visible & not paused; touch devices swipe natively)
   useEffect(() => {
@@ -536,7 +539,7 @@ export default function CategoriesSection() {
 
         {/* Dedicated Brand & Product Subcategories Showcase (Plywood, Handles, Railings, Modular Kitchen) */}
         {subCategories.length > 0 && (
-          <div className="glass-surface-light mt-12 rounded-3xl p-6 sm:p-8">
+          <div className="glass-surface-light glass-panel-no-blur mt-12 rounded-3xl p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-4 border-b border-ocean-900/10 pb-5 lg:flex-row lg:items-end">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-700">
@@ -570,7 +573,7 @@ export default function CategoriesSection() {
               {filteredSubCategories.map((sub) => (
                 <div
                   key={sub.id}
-                  className="glass-surface-light group relative flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-ocean-700/40"
+                  className="glass-surface-light group relative flex flex-col overflow-hidden rounded-2xl transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-ocean-700/40"
                 >
                   {isAdmin && sub.isCustom && (
                     <button
@@ -605,7 +608,6 @@ export default function CategoriesSection() {
                           subtitle: sub.countLabel,
                         }}
                         showSlotHint={false}
-                        lazy
                         className="aspect-[3/4] w-full"
                       />
                       {sub.brandCode && (
@@ -640,7 +642,7 @@ export default function CategoriesSection() {
         )}
 
         {/* Complete 18-Point Product & Service Frosted Directory */}
-        <div className="glass-surface-light mt-12 rounded-3xl p-6 sm:p-8">
+        <div className="glass-surface-light glass-panel-no-blur mt-12 rounded-3xl p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-3 border-b border-ocean-900/10 pb-5 sm:flex-row sm:items-end">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ocean-700">

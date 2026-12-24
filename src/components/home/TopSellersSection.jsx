@@ -97,7 +97,7 @@ export default function TopSellersSection() {
                     src={item.image}
                     alt={item.title}
                     loading="eager"
-                    decoding="async"
+                    decoding="sync"
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
                   />
                 </div>

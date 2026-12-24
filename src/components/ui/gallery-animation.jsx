@@ -88,7 +88,7 @@ export function ExpandableGallery({ images = [], items, className = "" }) {
                 src={resolveOptimizedImageSrc(item.src, 900)}
                 alt={item.title || `Gallery image ${index + 1}`}
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
 
@@ -199,7 +199,7 @@ export function ExpandableGallery({ images = [], items, className = "" }) {
                 src={resolveOptimizedImageSrc(item.src, 900)}
                 alt={item.title || `Gallery image ${index + 1}`}
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 className={`h-full w-full object-cover object-center transition-transform duration-500 ${
                   isExpanded ? "scale-100" : "scale-105 opacity-75"
                 }`}

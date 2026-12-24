@@ -39,7 +39,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="glass-ocean-band section-shell relative border-t border-white/15 text-ice-100">
+    <footer className="glass-ocean-band section-shell min-h-[42svh] relative border-t border-white/15 text-ice-100">
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
       <div className="royal-container relative py-[5.5vh] lg:py-[7.5vh]">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-[2.2vw]">

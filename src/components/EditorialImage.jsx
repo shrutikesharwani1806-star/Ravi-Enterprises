@@ -35,7 +35,7 @@ export default function EditorialImage({
   badgeText,
   showSlotHint = true,
   priority = false,
-  lazy = true,
+  lazy = false,
 }) {
   const { isOwnerLoggedIn, setActiveImageAction, slotTextOverrides } =
     useStore();
@@ -182,7 +182,7 @@ export default function EditorialImage({
           alt={alt || MOTIF_TITLES[motif] || "Ravi Enterprises"}
           draggable={false}
           loading={priority || !lazy ? "eager" : "lazy"}
-          decoding="async"
+          decoding="sync"
           fetchPriority={priority ? "high" : "auto"}
           onError={() => setFailedSrc(resolvedSrc)}
           style={{

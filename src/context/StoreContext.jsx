@@ -378,18 +378,22 @@ export function StoreProvider({ children }) {
     const bust = Date.now();
     const retryParam = notify || isAutoRetry ? "&retry=1" : "";
 
-    const [, reviewsOk, storeOk] = await Promise.all([
+    // Fetch reviews first so initial load isn't stalled behind store/auth compilation
+    const reviewsPromise = fetchReviewsState(bust, retryParam);
+    await new Promise((r) => setTimeout(r, isAutoRetry ? 0 : 120));
+
+    const [reviewsOk, , storeOk] = await Promise.all([
+      reviewsPromise,
       fetchAuthState(bust, retryParam, notify),
-      fetchReviewsState(bust, retryParam),
       fetchStoreState(bust, retryParam),
     ]);
 
-    if ((!reviewsOk || !storeOk) && autoRetryCountRef.current < 2) {
+    if ((!reviewsOk || !storeOk) && autoRetryCountRef.current < 3) {
       autoRetryCountRef.current += 1;
       if (autoRetryTimerRef.current) clearTimeout(autoRetryTimerRef.current);
       autoRetryTimerRef.current = setTimeout(() => {
         syncLiveData(false, true);
-      }, 3000);
+      }, 2500);
     } else if (reviewsOk && storeOk) {
       autoRetryCountRef.current = 0;
     }

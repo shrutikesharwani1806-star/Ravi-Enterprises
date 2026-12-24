@@ -95,7 +95,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional"
         />
         <link rel="preload" as="image" href="/opt/shop-outside.webp" />
         <link rel="preload" as="image" href="/logo.svg" />
@@ -103,7 +103,7 @@ export default function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className="flex min-h-[100dvh] w-full flex-col bg-ocean-900 text-ink-dark antialiased"
+        className="flex min-h-[100svh] w-full flex-col bg-ocean-900 text-ink-dark antialiased"
       >
         <StoreProvider>
           <ClientAppShell>{children}</ClientAppShell>

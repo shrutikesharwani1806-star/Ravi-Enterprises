@@ -52,7 +52,7 @@ export default function HeroSection() {
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-24 h-[42vw] max-h-[380px] w-[42vw] max-w-[380px] rounded-full bg-glacier-300/20 blur-[110px]"
+        className="pointer-events-none absolute -left-24 -top-24 h-[42vw] max-h-[380px] w-[42vw] max-w-[380px] rounded-full bg-[radial-gradient(circle,rgba(168,201,211,0.22)_0%,transparent_70%)]"
       />
 
       {/* Admin Quick Controls */}
@@ -156,7 +156,7 @@ export default function HeroSection() {
                   src={heroSrc}
                   alt="Ravi Enterprises New Kaanch Ghar Showroom Exterior in Burhar"
                   loading="eager"
-                  decoding="async"
+                  decoding="sync"
                   fetchPriority="high"
                   style={{
                     "--lss-pos-mobile": heroFocal,

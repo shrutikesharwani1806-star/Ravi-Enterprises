@@ -8,6 +8,12 @@ const nextConfig = {
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   outputFileTracingRoot: __dirname,
   devIndicators: false,
+  webpack: (config) => {
+    if (config.output) {
+      config.output.chunkLoadTimeout = 300000;
+    }
+    return config;
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

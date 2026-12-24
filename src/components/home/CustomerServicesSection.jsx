@@ -31,7 +31,7 @@ export default function CustomerServicesSection() {
       <div className="glass-dot-matrix pointer-events-none absolute inset-0 opacity-20" />
       <div id="best-services" className="royal-container relative">
         {/* Large Frosted Container inspired by reference Section 5 */}
-        <div className="glass-surface rounded-3xl p-5 sm:p-8 lg:p-10">
+        <div className="glass-surface glass-panel-no-blur rounded-3xl p-5 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 items-center gap-[4.5vh] lg:grid-cols-12 lg:gap-[3.5vw]">
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-glacier-200">
