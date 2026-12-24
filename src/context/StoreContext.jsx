@@ -325,31 +325,47 @@ export function StoreProvider({ children }) {
   };
 
   const fetchReviewsState = async (bust, retryParam) => {
+    const controller =
+      typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller
+      ? setTimeout(() => controller.abort(), 12000)
+      : null;
+
     try {
       const revRes = await fetch(`/api/reviews?_ts=${bust}${retryParam}`, {
         cache: "no-store",
+        signal: controller?.signal,
       });
       const revData = await revRes.json().catch(() => ({}));
       const reviewsOk = Boolean(
-        revRes.ok && revData.ok && revData.dbConnected && Array.isArray(revData.reviews)
+        revRes.ok &&
+          revData.ok &&
+          revData.dbConnected &&
+          Array.isArray(revData.reviews)
       );
       if (reviewsOk) {
         setServerReviews(revData.reviews);
         setReviewsDbConnected(true);
         setReviewsError("");
+        setDbConnected(true);
+        setDbError("");
       } else {
         setReviewsDbConnected(false);
-        setReviewsError(
-          revData.error || "Could not fetch reviews from MongoDB Atlas."
-        );
+        setReviewsError(revData.error || "Failed to load reviews.");
       }
       setReviewsLoaded(true);
       return reviewsOk;
     } catch (err) {
       setReviewsDbConnected(false);
-      setReviewsError(err?.message || "Could not fetch reviews from MongoDB Atlas.");
+      setReviewsError(
+        err?.name === "AbortError"
+          ? "Failed to load reviews: request timed out."
+          : err?.message || "Failed to load reviews."
+      );
       setReviewsLoaded(true);
       return false;
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
     }
   };
 
@@ -572,29 +588,9 @@ export function StoreProvider({ children }) {
   const isAdmin = currentUser?.role === "admin";
 
   const refreshReviews = async (forceRetry = true) => {
-    try {
-      const bust = Date.now();
-      const retryParam = forceRetry ? "&retry=1" : "";
-      const res = await fetch(`/api/reviews?_ts=${bust}${retryParam}`, {
-        cache: "no-store",
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok && data.dbConnected && Array.isArray(data.reviews)) {
-        setServerReviews(data.reviews);
-        setReviewsDbConnected(true);
-        setReviewsError("");
-        setDbConnected(true);
-        setDbError("");
-      } else {
-        setReviewsDbConnected(false);
-        setReviewsError(data.error || "Could not fetch reviews from MongoDB Atlas.");
-      }
-    } catch (err) {
-      setReviewsDbConnected(false);
-      setReviewsError(err?.message || "Network error while fetching reviews.");
-    } finally {
-      setReviewsLoaded(true);
-    }
+    const bust = Date.now();
+    const retryParam = forceRetry ? "&retry=1" : "";
+    return fetchReviewsState(bust, retryParam);
   };
 
   // Reviews actions (All users can add, ONLY Admin can delete) - Live MongoDB only

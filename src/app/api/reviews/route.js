@@ -19,12 +19,12 @@ export async function GET(request) {
     if (!dbStatus.connected) {
       return NextResponse.json(
         {
-          ok: true,
+          ok: false,
           dbConnected: false,
           reviews: [],
-          error: dbStatus.error || "MongoDB Atlas unavailable.",
+          error: dbStatus.error || "Failed to load reviews.",
         },
-        { status: 200, headers: NO_STORE_HEADERS }
+        { status: 503, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -55,8 +55,13 @@ export async function GET(request) {
     );
   } catch (err) {
     return NextResponse.json(
-      { ok: true, dbConnected: false, error: err.message, reviews: [] },
-      { status: 200, headers: NO_STORE_HEADERS }
+      {
+        ok: false,
+        dbConnected: false,
+        error: err?.message || "Failed to load reviews.",
+        reviews: [],
+      },
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

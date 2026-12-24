@@ -17,9 +17,9 @@ async function connectDB() {
   }
 
   try {
-    dns.setDefaultResultOrder("verbatim");
+    dns.setDefaultResultOrder("ipv4first");
     if (typeof net.setDefaultAutoSelectFamilyAttemptTimeout === "function") {
-      net.setDefaultAutoSelectFamilyAttemptTimeout(5000);
+      net.setDefaultAutoSelectFamilyAttemptTimeout(500);
     }
   } catch {
     // ignore
@@ -29,6 +29,11 @@ async function connectDB() {
     return cached.conn;
   }
 
+  if (mongoose.connection.readyState !== 1 && mongoose.connection.readyState !== 2) {
+    cached.conn = null;
+    cached.promise = null;
+  }
+
   if (!cached.promise) {
     cached.promise = mongoose
       .connect(MONGODB_URI, {
@@ -36,9 +41,9 @@ async function connectDB() {
         maxPoolSize: 10,
         minPoolSize: 1,
         autoSelectFamily: true,
-        autoSelectFamilyAttemptTimeout: 5000,
-        serverSelectionTimeoutMS: 20000,
-        connectTimeoutMS: 15000,
+        autoSelectFamilyAttemptTimeout: 500,
+        serverSelectionTimeoutMS: 8000,
+        connectTimeoutMS: 8000,
         socketTimeoutMS: 20000,
       })
       .catch((err) => {

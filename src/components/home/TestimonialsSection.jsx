@@ -74,7 +74,6 @@ export default function TestimonialsSection() {
     reviewsDbConnected,
     reviewsError,
     refreshReviews,
-    retryDatabaseConnection,
     addReview,
     deleteReview,
     isAdmin,
@@ -136,7 +135,7 @@ export default function TestimonialsSection() {
   const handleRetryReviews = async () => {
     if (retrying) return;
     setRetrying(true);
-    await Promise.all([refreshReviews(true), retryDatabaseConnection?.()]);
+    await refreshReviews(true);
     setRetrying(false);
   };
 
@@ -309,19 +308,19 @@ export default function TestimonialsSection() {
             <p className="font-serif text-xl text-ocean-950">
               Loading Customer Reviews...
             </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              Fetching live feedback from Ravi Enterprises database.
-            </p>
           </div>
-        ) : reviewsDbConnected === false ? (
-          <div className="glass-surface-light mt-[4.5vh] rounded-3xl border border-amber-500/30 px-6 py-10 text-center">
-            <AlertCircle className="mx-auto h-7 w-7 text-amber-700" />
+        ) : reviewsDbConnected !== true || Boolean(reviewsError) ? (
+          <div
+            role="alert"
+            className="glass-surface-light mt-[4.5vh] rounded-3xl border border-red-500/30 px-6 py-10 text-center"
+          >
+            <AlertCircle className="mx-auto h-7 w-7 text-red-700" />
             <p className="mt-3 font-serif text-xl text-ocean-950">
-              Reviews Could Not Be Fetched From MongoDB
+              Failed to load reviews
             </p>
             <p className="mx-auto mt-1.5 max-w-xl text-xs text-ink-muted">
               {reviewsError ||
-                "MongoDB Atlas is currently unreachable. If your internet IP changed, whitelist your IP or 0.0.0.0/0 in Atlas Network Access."}
+                "Could not fetch customer reviews right now. Please try again."}
             </p>
             <button
               type="button"
