@@ -92,7 +92,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
-        <link rel="preload" as="image" href="/opt/shop-outside.webp" />
+        <link rel="preload" as="image" href="/shop outer.jpeg" />
         <link rel="preload" as="image" href="/logo.svg" />
         <LocalBusinessSchema />
       </head>

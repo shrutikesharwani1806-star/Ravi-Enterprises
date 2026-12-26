@@ -893,7 +893,7 @@ export default function OwnerStudioPage() {
       label: "Landing Background Cover (Outside Showroom)",
       defaultTitle: "Ravi Enterprises • Best Glass Work & Interiors",
       defaultSubtitle: "New Kaanch Ghar, Near NDC College, Hardi Road",
-      defaultSrc: "/opt/shop-outside.webp",
+      defaultSrc: "/shop outer.jpeg",
     },
     ...HERITAGE_EDIT.map((h) => ({
       id: h.id,
@@ -1228,7 +1228,7 @@ export default function OwnerStudioPage() {
               : d.category === activeCatObj.id
           );
           const heroCoverSrc =
-            uploads["re-hero-cover"]?.dataUrl || "/opt/shop-outside.webp";
+            uploads["re-hero-cover"]?.dataUrl || "/shop outer.jpeg";
 
           return (
             <div className="mt-6 space-y-6">

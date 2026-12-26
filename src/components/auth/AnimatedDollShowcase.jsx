@@ -19,7 +19,7 @@ const SHOWROOM_STAGES = [
     label: "Modular Kitchen",
     title: "Sleek & Hettich Modular Kitchens",
     subtitle: "Asian Paints Sleek, Hettich Hardware & Elica / Kutchina Chimneys",
-    fallbackImage: "/kitchen view.jpeg",
+    fallbackImage: "/modular kithen image.jpeg",
   },
   {
     id: "plywood",

@@ -13,7 +13,7 @@ export default function ShowroomGallery() {
           src={siteMedia.showroomWindow}
           slotId="re-showroom-front"
           alt="Ravi Enterprises New Kaanch Ghar Exterior Showroom"
-          slotLabel="/shop outside.jpeg"
+          slotLabel="/shop outer.jpeg"
           variant="dark"
           aspect="4/3"
           imgPosition="object-center"

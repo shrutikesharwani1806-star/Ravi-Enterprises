@@ -387,7 +387,7 @@ export function Component() {
     "/generated/laminates.jpg",
     "/generated/louvers-panels.jpg",
     "/handle.jpeg",
-    "/kitchen view.jpeg",
+    "/modular kithen image.jpeg",
     "/generated/glass-work.jpg",
   ];
 

@@ -1,5 +1,6 @@
 const LOCAL_TO_OPT_MAP = {
-  "/shop outside.jpeg": "/opt/shop-outside.webp",
+  "/shop outside.jpeg": "/shop outer.jpeg",
+  "/opt/shop-outside.webp": "/shop outer.jpeg",
   "/shop vertical.jpeg": "/opt/shop-vertical.webp",
   "/shop interior.jpeg": "/opt/shop-interior.webp",
   "/interior.jpeg": "/opt/interior.webp",
@@ -16,7 +17,8 @@ const LOCAL_TO_OPT_MAP = {
   "/kitchen .jpeg": "/opt/kitchen.webp",
   "/kitchen basin.jpg.jpeg": "/opt/kitchen-basin.webp",
   "/kitchen interior.jpeg": "/opt/kitchen-interior.webp",
-  "/kitchen view.jpeg": "/opt/kitchen-view.webp",
+  "/kitchen view.jpeg": "/modular kithen image.jpeg",
+  "/opt/kitchen-view.webp": "/modular kithen image.jpeg",
   "/generated/home-interior.jpg": "/opt/home-interior.webp",
   "/generated/plywood.jpg": "/opt/plywood.webp",
   "/generated/adhesives-fevicol.jpg": "/opt/adhesives-fevicol.webp",

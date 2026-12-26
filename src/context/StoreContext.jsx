@@ -1329,7 +1329,7 @@ export function StoreProvider({ children }) {
 
   const siteMedia = useMemo(() => {
     return {
-      hero: resolveSlotSrc("re-hero-cover", "/shop outside.jpeg"),
+      hero: resolveSlotSrc("re-hero-cover", "/shop outer.jpeg"),
       owner: resolveSlotSrc("re-owner-ravi", STORE_INFO.owner.image),
       ownerSecondary: resolveSlotSrc("re-owner-rocky", STORE_INFO.owner.secondaryImage),
       showroomWindow: resolveSlotSrc(

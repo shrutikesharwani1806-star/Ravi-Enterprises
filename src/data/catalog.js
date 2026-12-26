@@ -101,7 +101,7 @@ export const STORE_INFO = {
     imageSlot: "Proprietor Portrait",
   },
   showroomImages: {
-    exteriorWindow: "/opt/shop-outside.webp",
+    exteriorWindow: "/shop outer.jpeg",
     interiorOne: "/opt/shop-interior.webp",
     interiorTwo: "/opt/interior.webp",
     interiorThree: "/opt/lateral-interior.webp",
@@ -143,7 +143,7 @@ export const TOP_FIVE_SELLING = [
     title: "Sleek & Hettich Kitchen",
     subtitle: "Sleek by Asian Paints & Hettich Modular Kitchens",
     category: "modular-kitchen",
-    image: "/opt/kitchen-view.webp",
+    image: "/modular kithen image.jpeg",
   },
 ];
 
@@ -237,7 +237,7 @@ export const CATEGORIES = [
     description:
       "Complete modular kitchen designing with Sleek by Asian Paints, Hettich fittings, kitchen basins, and Elica & Kutchina chimneys.",
     motif: "kitchen",
-    image: "/opt/kitchen-view.webp",
+    image: "/modular kithen image.jpeg",
     imageSlot: "Modular Kitchen Studio",
     countLabel: "Top Selling #5",
   },
@@ -450,7 +450,7 @@ export const SUBCATEGORIES = [
     description:
       "Silic (Sleek) modular kitchen by Asian Paints — waterproof BWP cabinetry, acrylic/lacquered glass shutters, and tall units.",
     motif: "kitchen",
-    image: "/opt/kitchen-view.webp",
+    image: "/modular kithen image.jpeg",
     imageSlot: "Silic Kitchen by Asian Paints",
   },
   {
@@ -484,7 +484,7 @@ export const HERITAGE_EDIT = [
     title: "Sleek & Hettich Kitchens",
     subtitle: "Modular Kitchens • Elica & Kutchina Chimneys",
     category: "modular-kitchen",
-    image: "/opt/kitchen-view.webp",
+    image: "/modular kithen image.jpeg",
     imageSlot: "Modular Kitchen Display",
     motif: "kitchen",
   },
@@ -720,7 +720,7 @@ export const PRODUCTS = [
     occasion: "Silic Kitchen by Asian Paints",
     blouse: "3D Kitchen Design + Waterproof Carcass",
     delivery: "Custom Designed at Burhar Showroom",
-    image: "/opt/kitchen-view.webp",
+    image: "/modular kithen image.jpeg",
     imageSlot: "Silic Kitchen Display",
     motif: "kitchen",
     description:
@@ -1130,7 +1130,7 @@ export const COLLECTIONS = [
       "Sleek Kitchen by Asian Paints, Hettich (Hattich) modular fittings, workstation basins, and Elica & Kutchina auto-clean chimneys.",
     categories: ["modular-kitchen"],
     motif: "kitchen",
-    image: "/opt/kitchen-view.webp",
+    image: "/modular kithen image.jpeg",
     imageSlot: "Modular Kitchen Collection",
   },
   {

@@ -56,7 +56,7 @@ export const DEFAULT_RAIL_CARDS = [
     title: "Sleek & Hettich Kitchens",
     subtitle: "Modular Kitchen Studio",
     category: "modular-kitchen",
-    image: "/opt/kitchen-view.webp",
+    image: "/modular kithen image.jpeg",
   },
   {
     id: "re-rail-handles",

@@ -18,10 +18,10 @@ import { resolveOptimizedImageSrc } from "@/lib/imageUrl";
 export default function HeroSection() {
   const { siteMedia, isAdmin, setActiveImageAction, slotTextOverrides } = useStore();
 
-  const rawHeroSrc = siteMedia.hero || "/opt/shop-outside.webp";
+  const rawHeroSrc = siteMedia.hero || "/shop outer.jpeg";
   const heroSrc = resolveOptimizedImageSrc(rawHeroSrc, 1200);
 
-  const heroFocal = slotTextOverrides?.["re-hero-cover"]?.focalPosition || "50% 45%";
+  const heroFocal = slotTextOverrides?.["re-hero-cover"]?.focalPosition || "50% 15%";
   const heroLaptopFocal =
     slotTextOverrides?.["re-hero-cover"]?.laptopFocalPosition || heroFocal;
   const heroLaptopContain = heroLaptopFocal === "contain";
@@ -168,7 +168,7 @@ export default function HeroSection() {
                     "--lss-pos-mobile": heroFocal,
                     "--lss-pos-laptop": heroLaptopContain ? "50% 50%" : heroLaptopFocal,
                   }}
-                  className={`lss-responsive-img-pos aspect-[4/5] w-full max-h-[68vh] sm:aspect-[3/4] lg:aspect-[4/5] lg:max-h-[540px] ${
+                  className={`lss-responsive-img-pos aspect-[3/4] w-full max-h-[68vh] lg:max-h-[560px] ${
                     heroLaptopContain ? "object-contain" : "object-cover"
                   }`}
                 />

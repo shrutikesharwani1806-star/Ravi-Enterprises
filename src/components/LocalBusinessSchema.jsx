@@ -6,7 +6,7 @@ export default function LocalBusinessSchema() {
     alternateName: "New Kaanch Ghar Burhar",
     url: "https://ravienterprisesre.com/",
     logo: "https://ravienterprisesre.com/logo.svg",
-    image: "https://ravienterprisesre.com/opt/shop-outside.webp",
+    image: "https://ravienterprisesre.com/shop%20outer.jpeg",
     foundingDate: "1990",
     priceRange: "$$",
     description:
