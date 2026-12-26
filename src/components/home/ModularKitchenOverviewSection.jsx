@@ -37,7 +37,8 @@ const KITCHEN_HIGHLIGHTS = [
   },
 ];
 
-const VIDEO_SRC = "/modular%20kkitchen%20overview%20video.mp4#t=0.1";
+const VIDEO_SRC = "/modular%20kkitchen%20overview%20video.mp4";
+const VIDEO_POSTER = "/kltchen%20modular.jpeg";
 
 export default function ModularKitchenOverviewSection() {
   const videoRef = useRef(null);
@@ -60,29 +61,31 @@ export default function ModularKitchenOverviewSection() {
   return (
     <section
       id="modular-kitchen-overview"
-      className="glass-mist-band section-band royal-section-py relative border-b border-ocean-900/10 text-ocean-950"
+      className="glass-mist-band section-band royal-section-py relative overflow-hidden border-b border-ocean-900/10 text-ocean-950"
     >
       <div className="glass-dot-matrix-dark pointer-events-none absolute inset-0 opacity-25" />
 
       <div className="royal-container relative">
         <div className="grid grid-cols-1 items-center gap-[4.5vh] lg:grid-cols-12 lg:gap-[4vw]">
           {/* Left: Vertical Showroom Video Showcase */}
-          <div className="lg:col-span-5">
-            <div className="glass-surface-dark mx-auto w-full max-w-[330px] overflow-hidden rounded-3xl p-2.5 shadow-glass sm:max-w-[360px] sm:p-3">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="glass-surface-dark mx-auto w-full max-w-[320px] overflow-hidden rounded-3xl p-2.5 shadow-glass sm:max-w-[360px] md:max-w-[380px] lg:max-w-[360px] sm:p-3">
               <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-ocean-950">
                 <video
                   ref={videoRef}
-                  src={VIDEO_SRC}
+                  poster={VIDEO_POSTER}
                   controls
                   muted
                   playsInline
+                  webkit-playsinline="true"
                   preload="metadata"
                   onLoadedMetadata={(e) => enforceSilentVideo(e.currentTarget)}
                   onPlay={(e) => enforceSilentVideo(e.currentTarget)}
                   onVolumeChange={(e) => enforceSilentVideo(e.currentTarget)}
                   aria-label="Modular Kitchen Overview Video at Ravi Enterprises"
-                  className="h-full w-full object-cover"
+                  className="block h-full w-full object-cover"
                 >
+                  <source src={VIDEO_SRC} type="video/mp4" />
                   Your browser does not support playing this modular kitchen
                   overview video.
                 </video>
@@ -94,7 +97,7 @@ export default function ModularKitchenOverviewSection() {
               </div>
 
               <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 text-ice-100">
-                <div>
+                <div className="min-w-0">
                   <p className="font-serif text-base font-semibold text-white">
                     Modular Kitchen Overview
                   </p>
@@ -110,7 +113,7 @@ export default function ModularKitchenOverviewSection() {
           </div>
 
           {/* Right: Editorial Description & Kitchen Highlights */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-ocean-700">
               Modular Kitchen Overview • New Kaanch Ghar
             </p>
