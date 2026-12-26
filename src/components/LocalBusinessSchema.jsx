@@ -4,9 +4,9 @@ export default function LocalBusinessSchema() {
     "@type": "HomeAndConstructionBusiness",
     name: "Ravi Enterprises (New Kaanch Ghar)",
     alternateName: "New Kaanch Ghar Burhar",
-    url: "https://www.ravienterprisesre.com/",
-    logo: "https://www.ravienterprisesre.com/logo.svg",
-    image: "https://www.ravienterprisesre.com/opt/shop-outside.webp",
+    url: "https://ravienterprisesre.com/",
+    logo: "https://ravienterprisesre.com/logo.svg",
+    image: "https://ravienterprisesre.com/opt/shop-outside.webp",
     foundingDate: "1990",
     priceRange: "$$",
     description:

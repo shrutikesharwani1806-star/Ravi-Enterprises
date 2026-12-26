@@ -8,6 +8,12 @@ import CustomerServicesSection from "@/components/home/CustomerServicesSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import OwnerIntroSection from "@/components/home/OwnerIntroSection";
 
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function HomePage() {
   return (
     <>

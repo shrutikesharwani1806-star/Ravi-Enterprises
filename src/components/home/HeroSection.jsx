@@ -28,8 +28,9 @@ export default function HeroSection() {
 
   const heroCopy = slotTextOverrides?.["site-hero-copy"] || {};
   const heroEyebrow = heroCopy.eyebrow || "New Kaanch Ghar • Burhar Since 1990";
-  const heroTitle = heroCopy.title || "Ravi Enterprises";
-  const heroItalicTitle = heroCopy.italicTitle || "Architectural Glass & Interiors";
+  const heroTitle =
+    heroCopy.title || "Glass, Plywood & Interior Materials Shop in Burhar";
+  const heroItalicTitle = heroCopy.italicTitle || "– Ravi Enterprises";
   const heroSubtitle =
     heroCopy.subtitle ||
     "Serving Burhar, Shahdol, Anuppur & nearby areas with best quality glass work, Century & Greenply plywood, fine laminates, hardware, and Sleek & Hettich modular kitchens.";
@@ -86,9 +87,14 @@ export default function HeroSection() {
 
             <h1 className="fluid-hero-title mt-5 font-serif font-normal tracking-tight text-white">
               {heroTitle}
-              <span className="mt-1 block italic text-glacier-200">
-                {heroItalicTitle}
-              </span>
+              {heroItalicTitle ? (
+                <>
+                  {" "}
+                  <span className="mt-1 block italic text-glacier-200">
+                    {heroItalicTitle}
+                  </span>
+                </>
+              ) : null}
             </h1>
 
             <p className="fluid-subtitle mt-4 max-w-xl leading-relaxed text-ice-100/85">

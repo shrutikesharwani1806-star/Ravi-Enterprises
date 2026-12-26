@@ -9,7 +9,7 @@ const rawSiteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
-    : "https://www.ravienterprisesre.com");
+    : "https://ravienterprisesre.com");
 
 const siteUrl = rawSiteUrl.replace(/\/+$/, "");
 
@@ -20,10 +20,9 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title:
-    "Ravi Enterprises (New Kaanch Ghar) | Best Quality Glass Work, Plywood & Interiors in Burhar, Shahdol & Anuppur",
+  title: "Ravi Enterprises | Glass, Plywood & Interiors in Burhar",
   description:
-    "Trusted since 1990 at New Kaanch Ghar, Near NDC College, Hardi Road, Burhar. Known for the best quality & work across Burhar, Shahdol, Anuppur, Dhanpuri, Amlai and nearby areas — architectural glass, Century & Greenply plywood, laminates, louvers, Sleek & Hettich modular kitchens, handles & locks.",
+    "Ravi Enterprises (New Kaanch Ghar), Burhar offers quality glass work, Century & Greenply plywood, laminates, modular kitchens, hardware, glass railings and interior materials. Visit our showroom near NDC College, Hardi Road.",
   keywords: [
     "Ravi Enterprises Burhar",
     "New Kaanch Ghar Burhar",
@@ -45,9 +44,6 @@ export const metadata = {
     "WPC Flush Doors Burhar",
     "Dhanpuri Amlai Kotma interior hardware",
   ],
-  alternates: {
-    canonical: siteUrl,
-  },
   robots: {
     index: true,
     follow: true,
@@ -63,11 +59,10 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    title:
-      "Ravi Enterprises (New Kaanch Ghar) | Best Quality Glass Work & Interiors — Burhar, Shahdol & Anuppur",
+    title: "Ravi Enterprises | Glass, Plywood & Interiors in Burhar",
     description:
-      "Serving Burhar, Shahdol, Anuppur, Dhanpuri, Amlai & nearby areas since 1990 — best quality glass work, plywood, laminates, modular kitchens, charcoal louvers, handles, locks, railings & doors.",
-    url: siteUrl,
+      "Ravi Enterprises (New Kaanch Ghar), Burhar offers quality glass work, Century & Greenply plywood, laminates, modular kitchens, hardware, glass railings and interior materials. Visit our showroom near NDC College, Hardi Road.",
+    url: `${siteUrl}/`,
     siteName: "Ravi Enterprises",
     images: [
       {
@@ -80,9 +75,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ravi Enterprises (New Kaanch Ghar) | Burhar, Shahdol & Anuppur",
+    title: "Ravi Enterprises | Glass, Plywood & Interiors in Burhar",
     description:
-      "Best quality glass work & interiors across Burhar, Shahdol, Anuppur and nearby areas since 1990 — plywood, laminates, modular kitchens & hardware.",
+      "Ravi Enterprises (New Kaanch Ghar), Burhar offers quality glass work, Century & Greenply plywood, laminates, modular kitchens, hardware, glass railings and interior materials. Visit our showroom near NDC College, Hardi Road.",
     images: ["/generated/ravi-logo.jpg"],
   },
 };

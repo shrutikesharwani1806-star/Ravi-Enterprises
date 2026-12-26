@@ -50,9 +50,17 @@ export default function Navbar() {
     logoutUser,
   } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileCollectionsOpen, setMobileCollectionsOpen] = useState(false);
   const [catalogMenuOpen, setCatalogMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMobileCollectionsOpen(false);
+    setCatalogMenuOpen(false);
+    setUserMenuOpen(false);
+  }, [pathname]);
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -340,7 +348,13 @@ export default function Navbar() {
 
             <button
               type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
+              onClick={() => {
+                setMobileOpen((prev) => {
+                  const next = !prev;
+                  if (!next) setMobileCollectionsOpen(false);
+                  return next;
+                });
+              }}
               aria-label="Toggle Menu"
               suppressHydrationWarning
               className="rounded-full border border-white/15 bg-white/10 p-2 text-ice-50 transition hover:bg-white/20 lg:hidden"
@@ -353,48 +367,91 @@ export default function Navbar() {
         {/* Tablet & Phone Responsive Drawer */}
         {mobileOpen && (
           <div className="max-h-[82vh] overflow-y-auto border-t border-white/15 bg-ocean-950 px-[5vw] py-[2.5vh] shadow-2xl lg:hidden">
-            <div className="flex flex-col space-y-3">
+            <div className="flex flex-col space-y-2.5">
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg py-1.5 text-sm font-medium text-ice-50 hover:text-glacier-200"
+                className="rounded-lg px-1 py-1.5 text-sm font-medium text-ice-50 hover:text-glacier-200"
               >
                 Home
               </Link>
-              <Link
-                href="/shop"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg py-1.5 text-sm font-semibold text-glacier-200"
-              >
-                Explore All Products &amp; Services
-              </Link>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {(categoriesList || CATEGORIES).map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={
-                      cat.parentId
-                        ? `/shop?category=${cat.parentId}&sub=${cat.id}`
-                        : `/shop?category=${cat.targetCategory || cat.id}`
-                    }
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs text-ice-100 hover:border-white/35"
-                  >
-                    {cat.shortName || cat.name}
-                  </Link>
-                ))}
+
+              {/* Collections Dropdown (items list hidden until clicked) */}
+              <div className="rounded-xl border border-white/15 bg-white/5">
+                <button
+                  type="button"
+                  onClick={() => setMobileCollectionsOpen((prev) => !prev)}
+                  aria-expanded={mobileCollectionsOpen}
+                  className="flex w-full touch-manipulation items-center justify-between px-3 py-2.5 text-left text-sm font-medium text-ice-50 transition hover:text-glacier-200"
+                >
+                  <span>Collections</span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-glacier-200 transition-transform ${
+                      mobileCollectionsOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {mobileCollectionsOpen && (
+                  <div className="space-y-2 border-t border-white/15 px-3 py-3">
+                    <div className="flex flex-wrap gap-2">
+                      <Link
+                        href="/collections"
+                        onClick={() => {
+                          setMobileCollectionsOpen(false);
+                          setMobileOpen(false);
+                        }}
+                        className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25"
+                      >
+                        All Collections
+                      </Link>
+                      <Link
+                        href="/shop"
+                        onClick={() => {
+                          setMobileCollectionsOpen(false);
+                          setMobileOpen(false);
+                        }}
+                        className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-glacier-200 hover:bg-white/20"
+                      >
+                        Explore All Products &amp; Services
+                      </Link>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {(categoriesList || CATEGORIES).map((cat) => (
+                        <Link
+                          key={cat.id}
+                          href={
+                            cat.parentId
+                              ? `/shop?category=${cat.parentId}&sub=${cat.id}`
+                              : `/shop?category=${cat.targetCategory || cat.id}`
+                          }
+                          onClick={() => {
+                            setMobileCollectionsOpen(false);
+                            setMobileOpen(false);
+                          }}
+                          className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs text-ice-100 hover:border-white/35"
+                        >
+                          {cat.shortName || cat.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
+
               <div className="grid grid-cols-2 gap-2 border-t border-white/15 pt-3 sm:flex sm:flex-wrap sm:gap-5">
-                {navLinks.slice(1).map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="py-1 text-sm font-medium text-ice-100 hover:text-glacier-200"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {navLinks
+                  .filter((link) => link.href !== "/" && link.href !== "/collections")
+                  .map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="py-1.5 text-sm font-medium text-ice-100 hover:text-glacier-200"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
               </div>
               {isLoggedIn ? (
                 <div className="space-y-2 border-t border-white/15 pt-3">
@@ -416,7 +473,7 @@ export default function Navbar() {
                           router.replace("/sign-in");
                         }
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-red-300/40 bg-red-950/50 px-3 py-1.5 text-xs font-semibold text-red-200"
+                      className="inline-flex touch-manipulation items-center gap-1 rounded-lg border border-red-300/40 bg-red-950/50 px-3 py-1.5 text-xs font-semibold text-red-200"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       <span>Sign Out</span>
@@ -426,7 +483,7 @@ export default function Navbar() {
                     <Link
                       href="/owner"
                       onClick={() => setMobileOpen(false)}
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2 text-xs font-semibold text-ocean-950"
+                      className="flex w-full touch-manipulation items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-xs font-semibold text-ocean-950"
                     >
                       <ShieldCheck className="h-3.5 w-3.5" />
                       <span>Owner Admin Studio</span>
@@ -437,10 +494,15 @@ export default function Navbar() {
                 <div className="border-t border-white/15 pt-3">
                   <Link
                     href="/sign-in"
-                    onClick={() => setMobileOpen(false)}
-                    className="block w-full rounded-xl bg-white py-2 text-center text-xs font-semibold text-ocean-950"
+                    onClick={() => {
+                      if (pathname === "/sign-in") {
+                        setMobileOpen(false);
+                      }
+                    }}
+                    className="flex w-full touch-manipulation items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-center text-xs font-semibold text-ocean-950 shadow-sm transition hover:bg-ice-100"
                   >
-                    Sign In
+                    <LogIn className="h-3.5 w-3.5" />
+                    <span>Sign In</span>
                   </Link>
                 </div>
               )}

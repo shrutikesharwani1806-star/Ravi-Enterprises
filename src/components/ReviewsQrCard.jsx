@@ -20,7 +20,7 @@ export default function ReviewsQrCard({
   const [siteUrl, setSiteUrl] = useState(
     (
       process.env.NEXT_PUBLIC_SITE_URL ||
-      "https://www.ravienterprisesre.com"
+      "https://ravienterprisesre.com"
     ).replace(/\/+$/, "")
   );
   const [qrDataUrl, setQrDataUrl] = useState("");
@@ -186,7 +186,7 @@ export default function ReviewsQrCard({
                 type="url"
                 value={siteUrl}
                 onChange={(e) => setSiteUrl(e.target.value)}
-                placeholder="https://www.ravienterprisesre.com"
+                placeholder="https://ravienterprisesre.com"
                 className="mt-1 w-full rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs text-white placeholder:text-ice-200/40 focus:border-white focus:outline-none"
               />
             </div>

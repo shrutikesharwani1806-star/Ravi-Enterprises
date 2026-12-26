@@ -180,8 +180,8 @@ export default function OwnerStudioPage() {
   const ownerCopySaved = slotTextOverrides?.["site-owner-copy"] || {};
   const currentSiteInfo = siteInfoForm || {
     eyebrow: heroCopySaved.eyebrow || "New Kaanch Ghar • Burhar Since 1990",
-    title: heroCopySaved.title || "Ravi Enterprises",
-    italicTitle: heroCopySaved.italicTitle || "Architectural Glass & Interiors",
+    title: heroCopySaved.title || "Glass, Plywood & Interior Materials Shop in Burhar",
+    italicTitle: heroCopySaved.italicTitle || "– Ravi Enterprises",
     subtitle:
       heroCopySaved.subtitle ||
       "Burhar's trusted interior showroom — curating precision glass work, Century & Greenply plywood, designer laminates, hardware, and Sleek & Hettich modular kitchens.",
