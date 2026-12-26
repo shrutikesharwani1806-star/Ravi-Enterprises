@@ -324,11 +324,11 @@ export function StoreProvider({ children }) {
     }
   };
 
-  const fetchReviewsState = async (bust, retryParam) => {
+  const fetchReviewsState = async (bust, retryParam, { deferErrorState = false } = {}) => {
     const controller =
       typeof AbortController !== "undefined" ? new AbortController() : null;
     const timeoutId = controller
-      ? setTimeout(() => controller.abort(), 12000)
+      ? setTimeout(() => controller.abort(), 25000)
       : null;
 
     try {
@@ -349,20 +349,23 @@ export function StoreProvider({ children }) {
         setReviewsError("");
         setDbConnected(true);
         setDbError("");
-      } else {
+        setReviewsLoaded(true);
+      } else if (!deferErrorState) {
         setReviewsDbConnected(false);
         setReviewsError(revData.error || "Failed to load reviews.");
+        setReviewsLoaded(true);
       }
-      setReviewsLoaded(true);
       return reviewsOk;
     } catch (err) {
-      setReviewsDbConnected(false);
-      setReviewsError(
-        err?.name === "AbortError"
-          ? "Failed to load reviews: request timed out."
-          : err?.message || "Failed to load reviews."
-      );
-      setReviewsLoaded(true);
+      if (!deferErrorState) {
+        setReviewsDbConnected(false);
+        setReviewsError(
+          err?.name === "AbortError"
+            ? "Failed to load reviews: request timed out."
+            : err?.message || "Failed to load reviews."
+        );
+        setReviewsLoaded(true);
+      }
       return false;
     } finally {
       if (timeoutId) clearTimeout(timeoutId);
@@ -394,12 +397,15 @@ export function StoreProvider({ children }) {
     const bust = Date.now();
     const retryParam = notify || isAutoRetry ? "&retry=1" : "";
 
-    // Fetch reviews first so initial load isn't stalled behind store/auth compilation
-    const reviewsPromise = fetchReviewsState(bust, retryParam);
-    await new Promise((r) => setTimeout(r, isAutoRetry ? 0 : 120));
+    // Load reviews first so cold route compilation & Atlas pool warmup aren't contested
+    let reviewsOk = await fetchReviewsState(bust, retryParam, {
+      deferErrorState: !isAutoRetry,
+    });
+    if (!reviewsOk && !isAutoRetry) {
+      reviewsOk = await fetchReviewsState(Date.now(), "&retry=1");
+    }
 
-    const [reviewsOk, , storeOk] = await Promise.all([
-      reviewsPromise,
+    const [, storeOk] = await Promise.all([
       fetchAuthState(bust, retryParam, notify),
       fetchStoreState(bust, retryParam),
     ]);

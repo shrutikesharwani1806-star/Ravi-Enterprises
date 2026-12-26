@@ -3,6 +3,7 @@ import HeritageEditSection from "@/components/home/HeritageEditSection";
 import TopSellersSection from "@/components/home/TopSellersSection";
 import CategoriesSection from "@/components/home/CategoriesSection";
 import StylingGuideSection from "@/components/home/StylingGuideSection";
+import ModularKitchenOverviewSection from "@/components/home/ModularKitchenOverviewSection";
 import CraftsmanshipSection from "@/components/home/CraftsmanshipSection";
 import CustomerServicesSection from "@/components/home/CustomerServicesSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <TopSellersSection />
       <CategoriesSection />
       <StylingGuideSection />
+      <ModularKitchenOverviewSection />
       <CraftsmanshipSection />
       <CustomerServicesSection />
       <TestimonialsSection />

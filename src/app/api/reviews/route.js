@@ -78,7 +78,7 @@ export async function POST(request) {
     if (!name || !quote) {
       return NextResponse.json(
         { ok: false, error: "Name and review message are required." },
-        { status: 400 }
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -91,7 +91,7 @@ export async function POST(request) {
           error:
             "MongoDB database is unavailable right now. Review could not be saved.",
         },
-        { status: 503 }
+        { status: 503, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -105,22 +105,25 @@ export async function POST(request) {
       quote,
     });
 
-    return NextResponse.json({
-      ok: true,
-      dbConnected: true,
-      review: {
-        id: created.reviewId,
-        name: created.name,
-        location: created.location,
-        tag: created.tag,
-        rating: created.rating,
-        quote: created.quote,
+    return NextResponse.json(
+      {
+        ok: true,
+        dbConnected: true,
+        review: {
+          id: created.reviewId,
+          name: created.name,
+          location: created.location,
+          tag: created.tag,
+          rating: created.rating,
+          quote: created.quote,
+        },
       },
-    });
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err) {
     return NextResponse.json(
       { ok: false, error: err.message || "Could not save review." },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }
