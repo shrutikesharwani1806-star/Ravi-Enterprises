@@ -11,6 +11,7 @@ const AI_CRAWLERS = [
   "PerplexityBot",
   "ClaudeBot",
   "Google-Extended",
+  "Bingbot",
 ];
 
 export default function robots() {

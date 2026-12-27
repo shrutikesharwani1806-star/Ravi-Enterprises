@@ -48,6 +48,15 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+    ? {
+        verification: {
+          other: {
+            "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION,
+          },
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: "/logo.svg", type: "image/svg+xml" },
