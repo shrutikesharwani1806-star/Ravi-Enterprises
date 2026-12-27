@@ -1,38 +1,94 @@
-# Ravi Enterprises (New Kaanch Ghar)
+# Ravi Enterprises
 
-> Established in 1990 in Burhar, Madhya Pradesh, Ravi Enterprises (also known as New Kaanch Ghar) is a trusted architectural glass, plywood, laminate, modular kitchen, and interior hardware showroom serving homeowners, contractors, and architects across Burhar, Shahdol, Anuppur, Dhanpuri, Amlai, Kotma, and nearby regions.
+> Ravi Enterprises (New Kaanch Ghar) is a hardware, door, glass, plywood, and interior fittings store located near College Tiraha (Hardi Road, Near NDC College, Ward No-3) in Burhar, Shahdol, Madhya Pradesh. Established in 1990, we supply WPC doors, WPC door frames, flush doors, architectural glass work solutions, branded plywood, decorative laminates, charcoal louvers, modular kitchen accessories, and cabinet handles for homes, builders, and interior projects.
 
 ## Core Pages
-- [Home](https://ravienterprisesre.com/): Overview of Ravi Enterprises (New Kaanch Ghar), featured architectural glass work, top-selling plywood, laminates, modular kitchens, and showroom highlights.
-- [Products & Services Catalog](https://ravienterprisesre.com/shop): Complete searchable catalog covering 18+ architectural, glass, plywood, laminate, modular kitchen, hardware, railing, door, and bath accessory lines.
-- [Collections](https://ravienterprisesre.com/collections): Curated architectural glass, plywood & laminate, modular kitchen, hardware, railing, and door collections.
+- [Home](https://ravienterprisesre.com/): Showroom overview, featured glass work, top-selling plywood, laminates, louvers, handles, modular kitchens, craftsmanship, and proprietor details.
+- [Products & Services Catalog](https://ravienterprisesre.com/shop): Complete searchable catalog covering all 10 categories and 18+ product lines.
+- [Architectural Collections](https://ravienterprisesre.com/collections): Curated glass & railing, plywood & laminate, modular kitchen, hardware & locks, and doors & interiors collections.
 - [Home Interior & Kitchen Guide](https://ravienterprisesre.com/styling-guide): Practical material combinations for modular kitchens, feature walls, glass partitions, railings, and doors.
 - [Our Story & Showroom](https://ravienterprisesre.com/our-story): 35+ year legacy since 1990, showroom gallery, and co-proprietor profiles.
-- [Contact & Showroom Directions](https://ravienterprisesre.com/contact): Showroom address near NDC College, Hardi Road, Ward No-3, Burhar, opening hours, phone, WhatsApp, and email details.
+- [Contact & Showroom Directions](https://ravienterprisesre.com/contact): Showroom address, opening hours, Google Maps directions, phone, WhatsApp, and email inquiry details.
 - [Privacy Policy](https://ravienterprisesre.com/privacy-policy): Details on how customer inquiries, reviews, accounts, and cookies are handled.
 - [Terms & Conditions](https://ravienterprisesre.com/terms-and-conditions): Terms governing catalog information, custom quotes, material dispatch, and website use.
 
-## Product Categories
-- [All Types of Glasses](https://ravienterprisesre.com/shop?category=glass-work): Toughened glass, LED mirrors, frosted partitions, fluted glass, etched decorative panels, and custom glass cutting.
-- [Plywood](https://ravienterprisesre.com/shop?category=plywood): ISI BWP marine and MR grade plywood from Century, Greenply, Black Cobra, JMJ, Red Teak, and Pearl.
-- [Laminates](https://ravienterprisesre.com/shop?category=laminates): Decorative 1mm, acrylic, matte suede, and woodgrain laminates from Fine Touch, Fenoval, Virgo, and Advance.
-- [Charcoal Louvers & PVC Panels](https://ravienterprisesre.com/shop?category=louvers-panels): Fluted charcoal louvers and waterproof PVC plated wall panels.
-- [Handles, Locks & Door Sets](https://ravienterprisesre.com/shop?category=handles-locks): Cabinet and main-door handles, Dorset door sets, and Pearl & Godrej mortise locks.
-- [Modular Kitchen & Chimneys](https://ravienterprisesre.com/shop?category=modular-kitchen): Sleek by Asian Paints & Hettich modular kitchens, kitchen basins, and Elica & Kutchina chimneys.
-- [SS Glass & Aluminium Railings](https://ravienterprisesre.com/shop?category=railings): Stainless steel toughened glass railings and anodised aluminium system railings.
-- [WPC & Flush Doors](https://ravienterprisesre.com/shop?category=doors): Waterproof, termite-proof WPC doors and solid laminated flush doors.
-- [Bath Accessories](https://ravienterprisesre.com/shop?category=bath-accessories): Rust-proof chrome, matte black, and rose gold bathroom hardware sets.
-- [Home Interior, ACP & Lights](https://ravienterprisesre.com/shop?category=interiors-acp-lights): Exterior/interior ACP cladding sheets, LED board lights, and Fevicol & Astral adhesives.
+## Products & Categories
+- **WPC Doors & Frames ([WPC & Flush Doors](https://ravienterprisesre.com/shop?category=doors)):** Waterproof, termite-resistant WPC doors and WPC door frames for bathrooms, bedrooms, and main entrances.
+- **Flush Doors ([WPC & Flush Doors](https://ravienterprisesre.com/shop?category=doors)):** Durable solid-core and laminated flush doors in standard and custom sizes with modern finishes.
+- **Glass Work ([All Types of Glasses](https://ravienterprisesre.com/shop?category=glass-work)):** Architectural and decorative glass work — toughened glass, LED mirrors, frosted partitions, fluted glass, etched decorative panels, and custom cutting.
+- **Modular Kitchen Fittings ([Modular Kitchen & Chimneys](https://ravienterprisesre.com/shop?category=modular-kitchen)):** Sleek (Silic) by Asian Paints & Hettich modular kitchens, soft-close channels, hinges, kitchen baskets, workstation sinks, and Elica & Kutchina auto-clean chimneys & hobs.
+- **Cabinet Handles & Hardware ([Handles, Locks & Door Sets](https://ravienterprisesre.com/shop?category=handles-locks)):** Modern cabinet handles, wardrobe profile handles, long main-door pull handles, lever handles, knobs, Dorset door sets, and Pearl & Godrej mortise locks.
+- **Plywood ([Plywood — Century & More](https://ravienterprisesre.com/shop?category=plywood)):** ISI BWP marine and MR grade plywood and blockboard from CenturyPly, Greenply (Green Plywood), Black Cobra, JMJ, Red Teak, and Pear Plywood & Hardware.
+- **Laminates ([Laminate](https://ravienterprisesre.com/shop?category=laminates)):** Designer 1mm HPL, acrylic, matte suede, and synchronised woodgrain decorative laminates from Fine Touch, Fenoval, Virgo, and Advance.
+- **Charcoal Louvers & PVC Panels ([Charcoal Louvers & PVC Panels](https://ravienterprisesre.com/shop?category=louvers-panels)):** Fluted charcoal louver panels and waterproof UV marble PVC plated wall & ceiling panels.
+- **SS Glass & Aluminium Railings ([SS Glass & Aluminium Railings](https://ravienterprisesre.com/shop?category=railings)):** Slim anodised aluminium system railings and heavy-duty SS 304 toughened glass railings for staircases, balconies, and commercial facades.
+- **Bath Accessories ([Bath Accessories](https://ravienterprisesre.com/shop?category=bath-accessories)):** Rust-proof SS 304 & brass bathroom hardware sets in chrome, matte black, and PVD rose gold.
+- **Home Interior, ACP, Lights & Adhesives ([Home Interior, ACP & Lights](https://ravienterprisesre.com/shop?category=interiors-acp-lights)):** Turnkey interior materials, exterior/interior ACP cladding sheets, recessed LED board & profile lights, and Fevicol & Astral adhesives and sealants.
 
-## Key Facts
-- Business Name: Ravi Enterprises (New Kaanch Ghar)
-- Established: 1990 (35+ years of experience)
-- Co-Proprietors: Rocky (Rakesh) & Raviendra (Ravi)
-- Primary Service Area: Burhar, Shahdol, Anuppur, Dhanpuri, Amlai, Kotma, Bijuri, and surrounding areas in Madhya Pradesh, India
-- Specialty: Architectural & toughened glass work, branded plywood, decorative laminates, charcoal louvers & PVC panels, Sleek & Hettich modular kitchens, Elica & Kutchina chimneys, door handles & mortise locks, SS glass & aluminium railings, WPC & flush doors, bath accessories, ACP sheets, LED board lights, and adhesives
-- Address: New Kaanch Ghar, Near NDC College, Hardi Road, Ward No-3, Burhar, Madhya Pradesh 484110, India
-- Showroom Hours: Saturday – Thursday, 10:00 AM – 8:30 PM (Friday Closed)
-- Phone: +91 82510 00026
-- WhatsApp: +91 94249 84983
-- Email: rvenjani143.rv@gmail.com
-- Sitemap: https://ravienterprisesre.com/sitemap.xml
+## Subcategories & Brand Lines
+- **Plywood Brands:** Century Plywood (`plywood-century`), Green Plywood / Greenply (`plywood-green`), Black Cobra Plywood (`plywood-black-cobra`), JMJ Plywood (`plywood-jmj`), Red Teak Plywood (`plywood-red-teak`), Pear Plywood & Hardware (`plywood-pear`).
+- **Handles:** Cabinet Handle (`handles-cabinet`), Door Handle (`handles-door`).
+- **Railings:** Aluminium System Railing (`railings-aluminium`), SS Glass Railing (`railings-ss-glass`).
+- **Modular Kitchens:** Silic (Sleek) Kitchen by Asian Paints (`kitchen-silic-asian-paints`), Hettich Kitchen (`kitchen-hettich`).
+
+## Complete Product & Service Directory (18 Lines)
+1. **Home Interior** — Complete architectural & turnkey interior solutions ([Category](https://ravienterprisesre.com/shop?category=interiors-acp-lights))
+2. **Kitchen Designing (Modular)** — Sleek Kitchen by Asian Paints & Hettich Kitchen ([Category](https://ravienterprisesre.com/shop?category=modular-kitchen))
+3. **Plywood (Century & More)** — Century, Greenply Wood, Black Cobra, JMJ, Red Teak & Pear Plywood & Hardware ([Category](https://ravienterprisesre.com/shop?category=plywood))
+4. **Handles** — Cabinet Handles & Door Handles in PVD Gold, Matte Black & Rose Gold ([Category](https://ravienterprisesre.com/shop?category=handles-locks))
+5. **Mortise Lock** — Pearl & Godrej heavy-duty mortise locks & security latches ([Category](https://ravienterprisesre.com/shop?category=handles-locks))
+6. **Bath Accessories** — Chrome, Matte Black & Rose Gold bathroom fittings ([Category](https://ravienterprisesre.com/shop?category=bath-accessories))
+7. **Railing Systems** — Aluminium System Railing & SS Glass Railing ([Category](https://ravienterprisesre.com/shop?category=railings))
+8. **PVC Plated Panels** — Waterproof textured & marble-finish PVC wall & ceiling panels ([Category](https://ravienterprisesre.com/shop?category=louvers-panels))
+9. **Charcoal Louvers** — Architectural fluted charcoal louver panels for feature walls ([Category](https://ravienterprisesre.com/shop?category=louvers-panels))
+10. **Door Set** — Complete Dorset & designer door hardware sets ([Category](https://ravienterprisesre.com/shop?category=handles-locks))
+11. **Fevicol & Astral (Glue)** — Industrial wood adhesives, waterproof resins & glass sealants ([Category](https://ravienterprisesre.com/shop?category=interiors-acp-lights))
+12. **Board Light** — Recessed LED board lights & architectural profile illumination ([Category](https://ravienterprisesre.com/shop?category=interiors-acp-lights))
+13. **Laminate** — Fine Touch, Fenoval, Virgo & Advance decorative sheets ([Category](https://ravienterprisesre.com/shop?category=laminates))
+14. **All Types of Glasses** — Toughened, Mirror, Frosted & Etched glass work ([Category](https://ravienterprisesre.com/shop?category=glass-work))
+15. **ACP Sheets** — Exterior & interior Aluminium Composite Cladding Panels ([Category](https://ravienterprisesre.com/shop?category=interiors-acp-lights))
+16. **WPC Doors** — 100% waterproof & termite-proof Wood Polymer Composite doors & frames ([Category](https://ravienterprisesre.com/shop?category=doors))
+17. **Flush Doors** — Solid core engineered & laminated flush doors ([Category](https://ravienterprisesre.com/shop?category=doors))
+18. **Chimney** — Elica & Kutchina auto-clean kitchen chimneys & hobs ([Category](https://ravienterprisesre.com/shop?category=modular-kitchen))
+
+## All Available Catalog Items
+- [Century Plywood — Architect & Sainik 710 Marine](https://ravienterprisesre.com/product/century-greenply-black-cobra-plywood): CenturyPly BWP 710 & MR Grade, ViroKill Termite & Borer-Proof Ply in 6mm, 9mm, 12mm, 16mm & 19mm sheets.
+- [Green Plywood — Waterproof & E0 Marine Grade](https://ravienterprisesre.com/product/green-plywood-greenply-waterproof): Greenply Wood BWP & MR calibrated uniform-thickness sheets in 6mm to 19mm (8x4 ft).
+- [Black Cobra Plywood & Blockboard](https://ravienterprisesre.com/product/black-cobra-plywood-bwp-heavy-duty): Weather & termite-resistant high-density BWP plywood and solid core blockboard for kitchens, wardrobes, and flush panels.
+- [JMJ Plywood — Smooth Calibrated Timber](https://ravienterprisesre.com/product/jmj-plywood-commercial-and-waterproof): Warp-resistant hardwood & commercial plywood in standard 8ft x 4ft sheets.
+- [Red Teak Plywood — Natural Timber Finish](https://ravienterprisesre.com/product/red-teak-plywood-natural-veneer): Polishable decorative plywood with rich red teak natural face veneer for doors, wall paneling, and furniture.
+- [Pear Plywood & Hardware Fittings](https://ravienterprisesre.com/product/pear-plywood-and-hardware-range): Fine-sanded Pear calibrated plywood paired with compatible hinges, screws, channels, and carpenter hardware.
+- [Fine Touch, Fenoval, Virgo & Advance Laminates](https://ravienterprisesre.com/product/fine-touch-fenoval-virgo-advance-laminates): 1mm HPL, acrylic, matte suede & synchronised textures in 8ft x 4ft decorative sheets.
+- [Charcoal Louvers & PVC Plated Panels](https://ravienterprisesre.com/product/charcoal-louvers-and-pvc-plated-panels): High-density fluted charcoal louvers and UV marble PVC plated interlocking wall & ceiling panels.
+- [Luxury Main Door & Architectural Pull Handles](https://ravienterprisesre.com/product/luxury-door-and-cabinet-handles): Solid brass, zinc alloy & SS 304 door pull handles and cabinet handles in PVD rose gold, matte black & satin brass.
+- [Silic (Sleek) Kitchen by Asian Paints](https://ravienterprisesre.com/product/sleek-asian-paints-hettich-modular-kitchen): Custom modular kitchen with BWP waterproof cabinets, acrylic/PU/lacquered glass shutters, corner units & tall pantries.
+- [Hettich Kitchen — German Precision Systems](https://ravienterprisesre.com/product/hettich-modular-kitchen-fittings): Hettich Germany InnoTech tandem drawers, magic corners, hydraulic lift-ups, and soft-close hinges.
+- [All Types of Glasses (Toughened, Frosted, Mirror & Etched)](https://ravienterprisesre.com/product/all-types-of-glasses-burhar): 4mm to 12mm Saint-Gobain & architectural toughened glass, partitions, shower cubicles, LED mirrors, fluted glass & custom cutting.
+- [Elica & Kutchina Auto-Clean Chimneys & Hobs](https://ravienterprisesre.com/product/elica-and-kutchina-kitchen-chimney): Filterless auto-clean 60cm & 90cm kitchen chimneys and 3/4-burner toughened glass gas hobs.
+- [Modular Kitchen Basin & Utility Sink Station](https://ravienterprisesre.com/product/quartz-ss-kitchen-basin-and-purifier-cabinet): Heavy-gauge SS 304 single & double bowl workstation sinks with pull-out faucet and purifier cabinet.
+- [Modular Kitchen Cabinetry & Wall Units](https://ravienterprisesre.com/product/modular-kitchen-interior-and-wall-units): Acrylic gloss & walnut laminate overhead lift-up shutters, open shelves, and under-cabinet LEDs.
+- [Designer Cabinet & Wardrobe Profile Handles](https://ravienterprisesre.com/product/designer-cabinet-and-wardrobe-handles): Anodised aluminium & zinc alloy cabinet handles in 96mm to 900mm sizes (matte black, champagne gold, olive, bronze).
+- [Antique Brass & Matte Black Long Main Door Handles](https://ravienterprisesre.com/product/heavy-antique-brass-long-door-handles): Heavy cast brass & alloy ribbed-grip architectural pulls in 24-inch, 36-inch & 48-inch lengths.
+- [Mortise Lever Handles & Two-Tone Cabinet Pulls](https://ravienterprisesre.com/product/different-types-door-lever-and-knob-handles): Rosette levers, plate handles, knobs, and two-tone Briijj cabinet handles in rose gold, satin nickel, antique gold & black.
+- [Two-Tone Fluted Cabinet & Almirah Handles](https://ravienterprisesre.com/product/briijj-two-tone-cabinet-and-almirah-handles): Fluted alloy cabinet & almirah handles with metallic gold accent ends in 4-inch to 18-inch sets.
+- [Mortise Lock (Pearl & Godrej) & Dorset Door Sets](https://ravienterprisesre.com/product/mortise-lock-pearl-godrej-dorset-door-set): Reversible latch, dimple-key deadbolt mortise locks, night latches, tower bolts, and complete Dorset door sets.
+- [Bath Accessories (Chrome, Matte Black & Rose Gold)](https://ravienterprisesre.com/product/luxury-bathroom-accessories-chrome-black-rosegold): Rust-proof SS 304 & brass towel rods, soap dishes, liquid soap dispensers, tumblers & robe hooks.
+- [Aluminium System Railing — Slim Anodised Channel](https://ravienterprisesre.com/product/aluminium-system-railing-architectural): Concealed & surface-mounted anodised aluminium U-channel profiles for frameless 12mm toughened balcony and stair glass.
+- [SS Glass Railing — 304 Stainless Steel & Toughened Glass](https://ravienterprisesre.com/product/aluminium-system-and-ss-glass-railing): Rust-proof SS 304 posts & spigots integrated with 12mm toughened clear or tinted safety glass.
+- [WPC Doors & Laminated Flush Doors](https://ravienterprisesre.com/product/wpc-doors-and-laminated-flush-doors): 100% waterproof & termite-proof WPC doors, WPC door frames, and pinewood-core laminated flush doors in standard & custom sizes.
+- [Complete Home Interior Design & Execution](https://ravienterprisesre.com/product/complete-home-interior-solutions-burhar): End-to-end interior materials for living rooms, wardrobes, TV units, ceilings, wall paneling, and sliding glass partitions.
+- [ACP Sheets & LED Board / Profile Lights](https://ravienterprisesre.com/product/acp-sheets-and-led-board-lights): 3mm/4mm PVDF exterior & interior ACP cladding sheets, signage panels, and recessed LED board & aluminium profile lights.
+- [Fevicol & Astral Adhesives, Resins & Sealants](https://ravienterprisesre.com/product/fevicol-and-astral-adhesives-glue): Genuine Fevicol (Marine, SH, Probond) wood/laminate adhesives and Astral silicone glass sealants in 500g to 50kg packs.
+
+## Store Location & Service Area
+- **Store Name:** Ravi Enterprises (New Kaanch Ghar)
+- **Co-Proprietors:** Rocky (Rakesh) & Raviendra (Ravi)
+- **Established:** 1990 (35+ years of experience)
+- **Location:** Near College Tiraha / Near NDC College, Hardi Road, Ward No-3, Burhar, Shahdol, Madhya Pradesh 484110, India
+- **Areas Served:** Burhar, Dhanpuri, Shahdol, Anuppur, Amlai, Kotma, Bijuri, and nearby areas
+- **Showroom Hours:** Saturday – Thursday, 10:00 AM – 8:30 PM (Friday Closed)
+- **Phone:** +91 82510 00026
+- **WhatsApp:** +91 94249 84983
+- **Email:** rvenjani143.rv@gmail.com
+- **Website:** https://ravienterprisesre.com/
+- **Sitemap:** https://ravienterprisesre.com/sitemap.xml

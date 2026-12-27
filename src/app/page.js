@@ -10,6 +10,8 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import OwnerIntroSection from "@/components/home/OwnerIntroSection";
 
 export const metadata = {
+  description:
+    "Shop WPC doors, flush doors, WPC door frames, toughened glass work, modular kitchen fittings, and cabinet handles at Ravi Enterprises near College Tiraha, Burhar, Shahdol.",
   alternates: {
     canonical: "/",
   },
